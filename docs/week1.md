@@ -57,7 +57,7 @@
 | **查** | 15 min | 教程当**字典**用：先读「学」清单，卡住哪条查哪节，**不要通读** |
 | **试** | 30 min | **实验三连**：从「学」清单挑 3 条，每条写 5 行跑通 → 故意改坏看报错 → 合上重写 |
 | 写 | 90 min | 只做当天列出的练习（VS Code 里的 TODO），做完就停 |
-| 记 | 15 min | `docs/notes.md` 今天只写 **1 条**笔记（口径见 `docs/roadmap.md` §2） |
+| 记 | 15 min | `docs/notes.md` 今天只写 **1 条**笔记 |
 
 > **为什么把"读"降级成"查"**：对已经会 C++ 的人来说，廖雪峰前半部分约 70% 是"已知概念换个语法"，
 > 通读 40 分钟的产出低于同样 40 分钟做 3 个实验。教程的价值在**卡住时精确命中**，不在顺序通读。
@@ -277,10 +277,10 @@ uv run python scripts/repo_stats.py --path . --json
 
 **验收**：`uv run python scripts/repo_stats.py --top 5` 输出的是**本项目真实数据**（`.py` 文件数、总行数）。
 
-**commit**：`day6: 120 行 CLI 工具 repo_stats`
+**commit**：`day6: 60 行 CLI 工具 repo_stats`
 
-> 为什么从 300 行降到 120 行：300 行的边际收益很低，省下的 2 小时给 W2 的 asyncio
-> （那是面试必问、也是本项目 agent 循环的地基）。细节见 `docs/roadmap.md`。
+> 为什么从 300 行降到 60 行：300 行的边际收益很低，省下的时间给 W2 的 asyncio
+> （那是面试必问、也是本项目 agent 循环的地基）。
 
 ---
 
@@ -289,7 +289,7 @@ uv run python scripts/repo_stats.py --path . --json
 - [ ] 6 个 commit，日期连续
 - [ ] 不看资料，20 分钟内写出 `parse_env` + `chunk_text` + `retry`
 - [ ] `uv run pytest -q` 仍然全绿
-- [ ] `docs/notes.md` 有 **6 条笔记（Day 1–6 每天 1 条）+ 3 张面试卡**（口径见 `docs/roadmap.md`）
+- [ ] `docs/notes.md` 有 **6 条笔记（Day 1–6 每天 1 条）+ 3 张面试卡**（日常节奏：每天 1 条笔记，周日挑 3 条扩写成卡）
 - [ ] Day 4 起，每个练习**自己补 2 条测试**（不再是"别人写测试我变绿"）
 - [ ] 能解释：`b = a` 是引用、默认参数只求值一次、生成器只能迭代一次、`@wraps` 为什么重要
 
