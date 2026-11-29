@@ -67,6 +67,8 @@ def top_words(text: str, k: int) -> list[tuple[str, int]]:
         Python 按 tuple 逐位比较，这就是"多级排序"的全部秘密（不需要 C++ 那种比较器）。
     """
     # TODO(你·A1): 2 行
+    items=Counter(text.split()).items()  # dict_items，可迭代
+    return sorted(items, key=lambda kv: (-kv[1], kv[0]))[:k]
     raise NotImplementedError("A1: 还没写 top_words")
 
 
