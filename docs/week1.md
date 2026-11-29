@@ -1,7 +1,54 @@
 # 第一周详细清单（Day 1–6 · 11/25–11/30）
 
 > 本周唯一目标：**把 Python 当成一门你能随手用的工具语言**，而不是"学过"。
-> 六天之后你应该能：不看资料写出 `.env` 解析、文本切块、手写重试、300 行 CLI 工具。
+> 六天之后你应该能：不看资料写出 `.env` 解析、文本切块、手写重试、类封装、生成器分块、60 行 CLI。
+
+---
+
+## 铁律：骨架里出现的语法，必须当天或更早就教过
+
+> **任何一天的骨架 / TODO 里用到的知识点，必须出现在同一天或更早的「学」清单里。**
+> 违反这条会让学生"每行都要猜"，这是效率杀手。
+>
+> 这条规则是 2026-11-29 补的：Day 5 的 `read_lines` 用了 `with`，而 `with` 此前从没教过。
+> 出骨架前必须过一遍下表；新加的语法点要**先写进清单再写进骨架**。
+
+### 知识点 → 教学日对照表（出骨架前逐行核对）
+
+| 语法 / 知识点 | 第一次用在哪 | 教在 |
+|---|---|---|
+| f-string、`.strip()`、`.split(k, 1)`、`.startswith()`、`.join()`、`.replace()` | Day 1 | Day 1 |
+| `str.splitlines()` | Day 1 | **Day 1（补）** |
+| 字典推导式 `{k: v for ...}` | Day 1 `mask_secrets` | **Day 1（补，原排 Day 5）** |
+| 类型注解 `dict[str, str]` / `list[str]` / `str \| None` | Day 1 签名 | **Day 1（补）** |
+| `raise ValueError(f"...")` | Day 1 | Day 1 |
+| 多返回值解包 `k, v = line.split("=", 1)` | Day 1 | Day 1 |
+| `collections.Counter`、`.most_common()`、`.items()` | Day 2 | **Day 2（补）** |
+| `range(start, stop, step)` | Day 2 `chunk_text` | **Day 2（补）** |
+| 切片（负下标 / 步长 / 反向） | Day 2 | Day 2 |
+| 闭包（内层函数"记住"外层变量） | Day 3 `retry` | **Day 3（补）** |
+| `functools.wraps` | Day 3 | **Day 3（补）** |
+| 裸 `raise`（重新抛出当前异常） | Day 3 | **Day 3（补）** |
+| `*args` / `**kwargs` / `f(*a, **kw)` | Day 3 | Day 3 |
+| `for ... else` | Day 3 | Day 3 |
+| `@property` / `__repr__` / `__str__` | Day 4 | Day 4 |
+| `__eq__` + `NotImplemented` | Day 4 `Chunk` | **Day 4（补）** |
+| 继承 + `super()` | Day 4 `EnvParseError` | **Day 4（补）** |
+| `raise ... from e`（异常链） | Day 4 `EnvFile.load` | **Day 4（补）** |
+| `try/except/else/finally` | Day 4 `call_tool` | Day 4 |
+| 列表推导式 / 生成器表达式 | Day 5 | Day 5 |
+| `sorted(key=lambda)` + 多级 tuple key | Day 5 | Day 5 |
+| `enumerate(start=)` | Day 5 | Day 5 |
+| `next(gen, 默认值)` | Day 5 `first_overlong` | **Day 5（补）** |
+| `itertools.islice` | Day 5 | Day 5 |
+| `dict.fromkeys`（保序去重） | Day 5 `unique_sources` | **Day 5（补）** |
+| `with` 上下文管理器（≈ C++ RAII） | Day 5 `read_lines` | **Day 5（补，原判 P1）** |
+| `pathlib.Path` / `Path.open` | Day 5 `read_lines` | **Day 5（补，原排 Day 6）** |
+| 集合推导式 `{x for ...}` | Day 5 自测 | Day 5 |
+
+**以后新增一天的骨架时，先做三件事**：① 列出它用到的每个语法点 ② 在表里找到教学日 ③ 缺的补进当天「学」，再动手写骨架。
+
+---
 
 ## 每天的时间块
 
@@ -29,8 +76,12 @@
 **学**
 - 变量无类型声明；`type()` / `isinstance()`
 - 字符串：`f"{x}"`、`.strip()`、`.split()`、`.split(k, 1)`、`.join()`、`.replace()`、`.startswith()`
+- **`str.splitlines()`**：按行切分，自动处理 `\r\n` 和 `\n`（`parse_env` 用它）
 - 数字：`int` 无溢出、`/` 恒返回 float、`//` 整除、`**` 幂
 - `None` / `0` / `""` / `[]` 四者的区别（C++ 里 `nullptr` 只有一个）
+- **字典推导式** `{k: v for k, v in ...}`（`mask_secrets` 一行就能写完；原排 Day 5，提前）
+- **类型注解**：`dict[str, str]`、`list[str]`、`str | None`（本课程每个函数签名都有，
+  你现在**不需要会写**，但要能读懂"这个参数要什么、返回什么"）
 
 **写**
 1. `scripts/env_parse.py`：实现
@@ -59,6 +110,8 @@
 **学**
 - `list`：`append/extend/insert/remove/pop/index`
 - `dict`：`d[k]` vs `d.get(k, default)`、`setdefault`、`.items()`
+- **`collections.Counter`**：计数神器，`.most_common(k)` 取前 k（`top_chars` 用它，Day 5 还会再用）
+- **`range(start, stop, step)`**：三参数版，步长 = `size - overlap`（`chunk_text` 用它）
 - `set`：去重、`& | -`、成员判断 O(1)
 - 切片：`a[1:3]`、`a[::-1]`、`a[::2]` —— **C++ 没有，必须练到肌肉记忆**
 - **引用语义**：`b = a` 不复制；`copy()` 是浅拷贝；`deepcopy()` 才是深拷贝
@@ -93,6 +146,11 @@
 - `*args`（tuple）、`**kwargs`（dict）、参数解包 `f(*a, **kw)`
 - **默认参数只在定义时求值一次** —— Day 2 自测题的答案
 - 作用域：`global` / `nonlocal`
+- **闭包**：内层函数"记住"外层变量 —— `retry` 里的 `current_delay` 就是，
+  这是**装饰器的地基**，也是"闭包概念模糊"这个老问题的答案
+- **`functools.wraps`**：保住原函数的 `__name__` / `__doc__`（本项目靠这两个属性注册工具）
+- **裸 `raise`**：重新抛出当前异常（不新建异常对象），`retry` 最后一次失败时用它
+- `for ... else`：循环没被 `break` 才走 `else`（`find_first` 用它）
 
 **写**
 1. `scripts/retry.py`：手写装饰器
@@ -123,6 +181,10 @@
 - 类属性 vs 实例属性（踩坑高发区）
 - `@property` 做只读/计算属性
 - `__repr__`（给开发者看）vs `__str__`（给用户看）
+- **`__eq__` + `NotImplemented`**：自定义相等比较，类型不对时返回 `NotImplemented`
+  （顺带记住：定义了 `__eq__` 之后 `__hash__` 会变 `None`，类就不能放进 `set`）
+- **继承 + `super()`**：`class EnvParseError(ToolError)`；`super()` 按 MRO 找父类，别写死父类名
+- **`raise ... from e`**：把一种异常包装成另一种，同时保留原始异常（traceback 里看得到 "direct cause"）
 - `try/except/else/finally`、`raise`、自定义异常
 - 绝不裸 `except:`；捕获具体类型
 
@@ -151,12 +213,21 @@
 - `enumerate`、`zip`、`any/all`、`sum(..., key=)`
 - `sorted(key=lambda)`、多级排序 `key=lambda x: (-x.score, x.id)`
 - 生成器：`yield`、惰性求值、`itertools.islice`
+- **`next(生成器, 默认值)`**：拿第一个值，没有就给默认值（不抛 `StopIteration`）
+- **`dict.fromkeys(可迭代)`**：造一个"元素当 key、值全 None"的 dict，
+  配合 3.7+ 的有序 dict 就是**保序去重**的标准写法
+- **`with` 上下文管理器**：≈ C++ 的 RAII。进块调 `__enter__`，出块（正常或异常）调 `__exit__`；
+  不写 `with` 就得手写 `try/finally: f.close()`，忘了就泄漏文件句柄
+- **`pathlib.Path`**：`Path("x").open(encoding="utf-8")`、`.read_text()`；**`encoding="utf-8"` 不能省**
+  （Windows 默认 GBK，中文会乱码 —— 本项目踩过这个坑）
 
 **写**
-1. `scripts/topk.py`：`top_k(texts: list[str], k: int) -> list[tuple[str, int]]`，用 `collections.Counter`。
-2. `read_lines(path)` 用生成器逐行 yield，**内存 O(1)**；用 10 万行假数据验证内存不涨。
-3. 把 Day 2 的 `chunk_text` 改写成生成器版本 `iter_chunks(...)`，对比内存占用。
-4. 给一组 `Chunk` 对象做多级排序：先按来源，再按长度降序。
+1. `scripts/iters.py`：`top_words(text, k)` —— 词频 + 同频按字母序（`sorted(key=lambda)`）
+2. `first_overlong(lines, limit)` —— 生成器表达式 + `enumerate(start=1)` + `next(gen, None)`
+3. `read_lines(path)` 用生成器逐行 yield，**内存 O(1)**（`with` + `for line in f` + `yield`）
+4. 把 Day 2 的 `chunk_text` 改写成生成器版本 `iter_chunks(...)`
+5. `take(items, n)` 用 `islice`；`unique_sources` 用 `dict.fromkeys`；
+   `sort_chunks` 按「来源升序、长度降序」多级排序
 
 **自测**
 - 生成器表达式 `(x*2 for x in a)` 和列表推导 `[x*2 for x in a]` 的区别
@@ -178,9 +249,12 @@
 - `__init__.py` 的作用（**本项目 `tools/__init__.py` 就是"导入即注册"的入口**）
 - `if __name__ == "__main__":` 防的是什么
 - `uv init/add/run/sync` 与 `pyproject.toml` 的关系
-- `pathlib.Path` 替代字符串拼路径
+- **`pathlib.Path` 进阶**：`iterdir()` / `glob("*.py")` / `rglob()` / `.suffix` / `.stat().st_size`
+  （基础用法 `Path.open` / `read_text` 已在 Day 5 教过）
+- **`argparse`**：`add_argument`、`action="store_true"`、`default`、`help`
+- **`json.dumps(..., ensure_ascii=False, indent=2)`**：中文不转义（本项目所有输出都用这个）
 
-**写（今天的大头，120 行）**
+**写（今天的大头，60 行）**
 `scripts/repo_stats.py`：
 
 ```
