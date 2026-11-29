@@ -69,7 +69,7 @@ def top_words(text: str, k: int) -> list[tuple[str, int]]:
     # TODO(你·A1): 2 行
     items=Counter(text.split()).items()  # dict_items，可迭代
     return sorted(items, key=lambda kv: (-kv[1], kv[0]))[:k]
-    raise NotImplementedError("A1: 还没写 top_words")
+    
 
 
 def first_overlong(lines: Iterable[str], limit: int) -> int | None:
@@ -88,7 +88,10 @@ def first_overlong(lines: Iterable[str], limit: int) -> int | None:
     next(生成器, None) 的意思是：拿第一个值，没有就给 None（不会抛 StopIteration）。
     """
     # TODO(你·A2): 1 行
-    raise NotImplementedError("A2: 还没写 first_overlong")
+    return next((i for i, line in enumerate(lines, start=1) 
+    if len(line) > limit), None) 
+                
+    
 
 
 # ======================================================================
@@ -116,7 +119,11 @@ def read_lines(path: str | Path) -> Iterator[str]:
         * `if line.strip()` 判断"是不是空白行"，而 yield 的是**没被 strip 的** line。
     """
     # TODO(你·B1): 约 5 行
-    raise NotImplementedError("B1: 还没写 read_lines")
+    with Path(path).open(encoding="utf-8") as f:
+        for line in f:
+            line = line.rstrip("\n")
+            if line.strip():
+                yield line
 
 
 def iter_chunks(text: str, size: int, overlap: int) -> Iterator[str]:

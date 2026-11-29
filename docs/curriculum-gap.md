@@ -99,14 +99,20 @@
 | 10 | **评测方法论**（指标定义 + LLM-as-judge + 偏差） | M5 的全部内容 | 3 | W6 前 |
 | 11 | **FastAPI + SSE** | M6 的全部内容 | 4 | W6 |
 | 12 | **Docker 基础** | M6 的"一键运行" | 2 | W6 末 |
+| 13 | **`with` 上下文管理器**（+ `pathlib.open`） | Day 5 的 B1 `read_lines` 直接要用，而它从没在任何一天的「学」清单里出现过——**这是分级失误，原判为 P1** | 0.5 | **Day 5 当天已补** |
 
 > 合计约 27 小时，其中约 16 小时属于"必须坐下来学"，其余可以在写代码时边做边补。
 
 ### P1 · 有更好，没有也能交（各 ≤1 小时，随用随查）
 
 `jieba` 中文分词（W4 做 BM25 时用）、`rank-bm25`（混合检索）、`tiktoken` / DeepSeek 的 token 计数、
-`dataclass`（`base.py` 里已有，读得懂就行）、`with` 上下文管理器（自己写 `__enter__/__exit__`）、
-`Enum` / `Literal`、`functools.lru_cache`、`__slots__`、前端最小 `EventSource` 示例。
+`dataclass`（`base.py` 里已有，读得懂就行）、`dict.fromkeys`（Day 5 的 C1 会用，30 秒）、
+`Enum` / `Literal`、`functools.lru_cache`、`__slots__`、前端最小 `EventSource` 示例、
+自己写 `__enter__/__exit__`（`with` 的进阶，会**用**就够）。
+
+> **教训（2026-11-29）**：`with` 原本被判为 P1「以后再说」，结果 Day 5 的 B1 当场就要用。
+> 分级不能凭"看起来不难"，必须**按交付物倒查**：翻一遍当天骨架，看每个语法点是否都在已教清单里。
+> 已把这条写进教学约定（`HANDOFF.md` §8 第 9 条）。
 
 ### 砍掉 · 明确不做
 
