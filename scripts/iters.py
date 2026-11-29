@@ -155,7 +155,12 @@ def iter_chunks(text: str, size: int, overlap: int) -> Iterator[str]:
         raise ValueError(f"overlap({overlap}) 必须小于 size({size})")
 
     # TODO(你·B2): 约 5 行
-    raise NotImplementedError("B2: 还没写 iter_chunks")
+    step = size - overlap
+    for i in range(0, len(text), step):
+            yield text[i:i+size]
+            
+            if i + size >= len(text):
+                break
 
 
 def take(items: Iterable[Any], n: int) -> list[Any]:
@@ -174,7 +179,7 @@ def take(items: Iterable[Any], n: int) -> list[Any]:
     为什么不用 `list(items)[:n]`：那会把无限生成器跑死。islice 是"惰性切片"。
     """
     # TODO(你·B3): 1 行
-    raise NotImplementedError("B3: 还没写 take")
+    return list(islice(items, n))
 
 
 # ======================================================================
@@ -196,8 +201,7 @@ def unique_sources(chunks: list[Chunk]) -> list[str]:
         return list(dict.fromkeys(c.source for c in chunks))
     """
     # TODO(你·C1): 1 行
-    raise NotImplementedError("C1: 还没写 unique_sources")
-
+    return list(dict.fromkeys(c.source for c in chunks))
 
 def sort_chunks(chunks: list[Chunk]) -> list[Chunk]:
     """按「source 升序，同 source 内按长度降序」排序，返回**新列表**（不改原列表）。
@@ -214,7 +218,7 @@ def sort_chunks(chunks: list[Chunk]) -> list[Chunk]:
         这正是今天自测的第 3 题，tests 里有一条现成的对比测试。
     """
     # TODO(你·C2): 1 行
-    raise NotImplementedError("C2: 还没写 sort_chunks")
+    return sorted(chunks, key=lambda c: (c.source, -c.len))
 
 
 # ======================================================================
