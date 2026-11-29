@@ -49,7 +49,7 @@ def chunk_text(text: str, size: int, overlap: int) -> list[str]:
     规则：
     1. size <= 0          -> raise ValueError
     2. overlap >= size    -> raise ValueError（重叠不能大于等于块长，否则原地打转）
-    3. overlap < 0        -> raise ValueError
+    3.  overlap < 0       -> raise ValueError
     4. 步长 step = size - overlap
     5. 从 0 开始，每次跳 step，取 text[i : i+size]
     6. 最后一块允许短于 size（tail），只要非空就保留
