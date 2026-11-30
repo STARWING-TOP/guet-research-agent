@@ -251,6 +251,10 @@
 - `uv init/add/run/sync` 与 `pyproject.toml` 的关系
 - **`pathlib.Path` 进阶**：`iterdir()` / `glob("*.py")` / `rglob()` / `.suffix` / `.stat().st_size`
   （基础用法 `Path.open` / `read_text` 已在 Day 5 教过）
+  > ⚠️ **`rglob` 的 `r` 就是 recursive**：递归遍历由**库**完成，你只要 `for p in root.rglob("*")` 消费它，
+  > **不用自己写递归函数**（递归在 Day 3 是刻意跳过的，Day 6 也不需要）。
+  > 真实数据说明为什么必须排除目录：本项目根目录直接 `rglob("*.py")` 会命中 **3154** 个文件，
+  > 其中 **3153 个来自 `.venv`**；加上 `--exclude` 之后才是真正的 22 个。
 - **`argparse`**：`add_argument`、`action="store_true"`、`default`、`help`
 - **`json.dumps(..., ensure_ascii=False, indent=2)`**：中文不转义（本项目所有输出都用这个）
 
