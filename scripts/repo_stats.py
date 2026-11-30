@@ -24,6 +24,9 @@ C++ 对照：
        不写它，别人 `import repo_stats` 就会顺手执行你的 CLI。
     2. **`argparse` 自动带 `--help`**，而且 `type=int` 会帮你做类型转换和报错。
     3. **`json.dumps(..., ensure_ascii=False)`**：不加这个参数，中文会变成 \\uXXXX。
+
+"看起来像报错其实正常"：骨架状态下 `uv run ruff check .` 会报 `json` 未使用
+（B3 还没填），填完 B3 自动消失 —— 全绿后应该是 0 error。
 """
 
 from __future__ import annotations
