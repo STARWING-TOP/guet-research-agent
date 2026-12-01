@@ -58,13 +58,19 @@ def iter_files(root: Path, exclude: set[str]) -> Iterator[Path]:
                 continue
             if exclude & set(path.parts):   # 路径里任何一段命中排除名单就跳过
                 continue
-            yield path
+            yield path 
 
     `rglob("*")` 是"递归 glob"，一次拿到所有层级的东西（含子目录本身，所以要 is_file 过滤）。
     `exclude & set(path.parts)` 用的是**集合交集**：非空说明路径里有被排除的目录。
     """
     # TODO(你·A1): 3 行
-    raise NotImplementedError("A1: 还没写 iter_files")
+    for path in root.rglob("*"):
+        if not path.is_file():
+            continue
+        if exclude & set(path.parts):
+            continue
+        yield path
+
 
 
 def suffix_of(path: Path) -> str:
@@ -82,7 +88,8 @@ def suffix_of(path: Path) -> str:
     `.suffix` 返回的是最后一段后缀（可能为空串）；空串是 falsy，所以 `or` 正好兜底。
     """
     # TODO(你·A2): 1 行
-    raise NotImplementedError("A2: 还没写 suffix_of")
+    return path.suffix.lower() or SUFFIX_NONE
+    
 
 
 def collect(files: Iterable[Path]) -> dict[str, dict[str, Any]]:
@@ -107,7 +114,11 @@ def collect(files: Iterable[Path]) -> dict[str, dict[str, Any]]:
         key = suffix_of(path)
         size = path.stat().st_size
         # TODO(你·A3): 4 行 —— setdefault 拿行、累加 count/bytes、更新 largest
-        raise NotImplementedError("A3: 还没写 collect")
+        row = stats.setdefault(key, {"count": 0, "bytes": 0, "largest": (0, "")})
+        row["count"] += 1
+        row["bytes"] += size
+        if size > row["largest"][0]:
+            row["largest"] = (size, path.name)
 
     return stats
 
@@ -128,7 +139,8 @@ def top_rows(stats: dict[str, dict[str, Any]], n: int) -> list[tuple[str, int, i
     但字节数是数字，`-r[2]` 也行 —— 昨天 Day 5 学的是"多级排序时别用 reverse"。
     """
     # TODO(你·B1): 2 行
-    raise NotImplementedError("B1: 还没写 top_rows")
+    rows = [(k, v["count"], v["bytes"], v["largest"][1]) for k, v in stats.items()]
+    return sorted(rows, key=lambda r: r[2], reverse=True)[:n]
 
 
 def render_table(rows: list[tuple[str, int, int, str]]) -> str:
@@ -147,7 +159,10 @@ def render_table(rows: list[tuple[str, int, int, str]]) -> str:
     `:<10` 左对齐占 10 格，`:>8` 右对齐占 8 格 —— 数字右对齐才好比较大小（Day 1 学的格式化）。
     """
     # TODO(你·B2): 约 5 行
-    raise NotImplementedError("B2: 还没写 render_table")
+    lines = [f"{'后缀':<10}{'文件数':>8}{'总字节':>12}{'最大文件':>28}"]
+    for suffix, count, total, biggest in rows:
+        lines.append(f"{suffix:<10}{count:>8}{total:>12}{biggest:>28}")
+    return "\n".join(lines)
 
 
 def build_json(stats: dict[str, dict[str, Any]]) -> str:
@@ -159,7 +174,7 @@ def build_json(stats: dict[str, dict[str, Any]]) -> str:
     不加 `ensure_ascii=False`，"(无后缀)" 会输出成 "\\u65e0\\u540e\\u7f00" —— 人看不懂。
     """
     # TODO(你·B3): 1 行
-    raise NotImplementedError("B3: 还没写 build_json")
+    return json.dumps(stats, ensure_ascii=False, indent=2)
 
 
 # ======================================================================
@@ -177,6 +192,11 @@ def main(argv: list[str] | None = None) -> int:
     #   parser.add_argument("--top", type=int, default=5, help="显示前 N 类")
     #   parser.add_argument("--json", action="store_true", help="输出 JSON 而不是表格")
     #   parser.add_argument("--exclude", default=DEFAULT_EXCLUDE, help="逗号分隔的排除目录名")
+    parser.add_argument("--path", default=".", help="要统计的目录")
+    parser.add_argument("--top", type=int, default=5, help="显示前 N 类")
+    parser.add_argument("--json", action="store_true", help="输出 JSON 而不是表格")
+    parser.add_argument("--exclude", default=DEFAULT_EXCLUDE, help="�逗号分隔的排除目录名")
+
 
     args = parser.parse_args(argv)
 
