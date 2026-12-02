@@ -13,14 +13,15 @@
 | # | 材料 | 具体读哪部分 | 时长 | 读完要能答 |
 |---|---|---|---|---|
 | 1 | 本仓库外：`F:\Projects\python-playground\notes\day7-pydantic.md` | **§1–§6**（为什么需要 / BaseModel / Field / 三个入口 / 错误结构 / Schema） | 20 min | 为什么用 pydantic 而不是手写 if 校验 |
-| 2 | pydantic v2 官方文档 · **Models** | 「Basic model usage」「Field defaults」「Required fields」三小节 | 8 min | 字段怎么声明、默认值怎么给 |
-| 3 | pydantic v2 官方文档 · **Fields** | 「Field 参数全表」只看 `default` / `default_factory` / `description` / `alias` / 约束类 | 7 min | `default_factory` 什么时候必须用 |
-| 4 | pydantic v2 官方文档 · **Conversion Table** | 整张表扫一眼（重点：str→int、float→int 的规则） | 5 min | `"5.5"` 转 int 会不会成功 |
-| 5 | pydantic v2 官方文档 · **Validation Errors** | 「Error details」里 `loc` / `msg` / `type` / `ctx` 的例子 | 5 min | `loc` 为什么是元组 |
+| 2 | [中文文档·模型](https://pydantic.org.cn/docs/validation/latest/concepts/models/) | 「基本模型用法」「数据转换」「错误处理」「嵌套模型」四段 | 8 min | 字段怎么声明、默认值怎么给、`loc` 为什么是元组 |
+| 3 | [中文文档·字段](https://pydantic.org.cn/docs/validation/latest/concepts/fields/) | 只看 `Field()` 的参数：`default` / `default_factory` / `description` / `alias` / 约束类 | 7 min | `default_factory` 什么时候**必须**用 |
+| 4 | [中文文档·转换对照表](https://pydantic.org.cn/docs/validation/latest/concepts/conversion_table/) | 整张表扫一眼（重点：`str → int`、`float → int` 的规则） | 5 min | `"5.5"` 转成 int 会不会成功 |
+| 5 | [中文文档·验证错误](https://pydantic.org.cn/docs/validation/latest/errors/validation_errors/) | 「错误详情」里 `loc` / `msg` / `type` / `ctx` 的例子 | 5 min | 一条错误里哪几个字段最有用 |
+| 6 | 项目源码（读，不改） | `src/agent/tools/base.py` 的 `Tool.run()`、`builtin.py` 的两个参数模型、`config.py` 的 `Settings` | 5 min | 项目里已经在用 pydantic 的哪三个地方 |
 
-> 本轮**不读**：`@field_validator`（自定义校验）、`model_validator`、`computed_field`、
-> 泛型模型、`RootModel` —— 这些 W3 之后用到再回来查。
-> 廖雪峰教程里没有 pydantic；如果「错误处理」「使用 @property」两节你还想复习，各 3 分钟即可。
+> **本轮不读**：`@field_validator`（自定义校验）、`model_validator`、`computed_field`、
+> 泛型模型、`RootModel`、`model_construct` —— W3 之后用到再回来查。
+> 廖雪峰教程里没有 pydantic；「错误处理」「使用 @property」两节想复习各 3 分钟即可。
 
 **学**
 - `BaseModel`：字段 = 带类型注解的类属性；构造即校验；自动**无损**类型转换
