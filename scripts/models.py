@@ -52,18 +52,18 @@ class SearchArgs(BaseModel):
     """
 
     # TODO(你·A1): 3 行 —— 三个字段，都用 Field(...) 加 description
-    #   query: str = Field(min_length=2, max_length=100, description="检索词")
-    #   top_k: int = Field(default=5, ge=1, le=20, description="返回条数")
-    #   scope: Literal["title", "body", "all"] = Field(default="all", description="检索范围")
-    pass
+    query: str = Field(min_length=2, max_length=100, description="检索词")
+    top_k: int = Field(default=5, ge=1, le=20, description="返回条数")
+    scope: Literal["title", "body", "all"] = Field(default="all", description="检索范围")
 
 
 class CalcArgs(BaseModel):
     """计算器工具的入参（项目里已有，这里自己写一遍）。"""
 
     # TODO(你·A2): 1 行 —— expression: 字符串，至少 1 个字符
-    #   expression: str = Field(min_length=1, description="纯算术表达式，例如 (23*47)+100")
-    pass
+
+    expression: str = Field(min_length=1, description="算式表达式")
+   
 
 
 # ======================================================================
