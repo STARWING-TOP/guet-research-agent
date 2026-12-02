@@ -8,12 +8,23 @@
 
 ## Day 7 · pydantic v2 + typing 注解（12/02 三）
 
-**读**：pydantic v2 官方文档「Models」「Fields」「Validation Errors」；
-本仓库外材料：`F:\Projects\python-playground\notes\day7-pydantic.md`（12 节完整讲解）
+**读**（共 45 分钟，按「查+试」节奏，不要通读）：
+
+| # | 材料 | 具体读哪部分 | 时长 | 读完要能答 |
+|---|---|---|---|---|
+| 1 | 本仓库外：`F:\Projects\python-playground\notes\day7-pydantic.md` | **§1–§6**（为什么需要 / BaseModel / Field / 三个入口 / 错误结构 / Schema） | 20 min | 为什么用 pydantic 而不是手写 if 校验 |
+| 2 | pydantic v2 官方文档 · **Models** | 「Basic model usage」「Field defaults」「Required fields」三小节 | 8 min | 字段怎么声明、默认值怎么给 |
+| 3 | pydantic v2 官方文档 · **Fields** | 「Field 参数全表」只看 `default` / `default_factory` / `description` / `alias` / 约束类 | 7 min | `default_factory` 什么时候必须用 |
+| 4 | pydantic v2 官方文档 · **Conversion Table** | 整张表扫一眼（重点：str→int、float→int 的规则） | 5 min | `"5.5"` 转 int 会不会成功 |
+| 5 | pydantic v2 官方文档 · **Validation Errors** | 「Error details」里 `loc` / `msg` / `type` / `ctx` 的例子 | 5 min | `loc` 为什么是元组 |
+
+> 本轮**不读**：`@field_validator`（自定义校验）、`model_validator`、`computed_field`、
+> 泛型模型、`RootModel` —— 这些 W3 之后用到再回来查。
+> 廖雪峰教程里没有 pydantic；如果「错误处理」「使用 @property」两节你还想复习，各 3 分钟即可。
 
 **学**
-- `BaseModel`：字段 = 带类型注解的类属性；构造即校验；自动无损类型转换
-- `Field`：`min_length/max_length/pattern/ge/gt/le/lt/default/default_factory/description`
+- `BaseModel`：字段 = 带类型注解的类属性；构造即校验；自动**无损**类型转换
+- `Field`：`min_length/max_length/pattern/ge/gt/le/lt/default/default_factory/description/alias`
 - `default` vs `default_factory`（可变默认值陷阱的 pydantic 版）
 - 三个校验入口：构造 / `model_validate(dict)` / **`model_validate_json(str)`**
 - 三个导出：`model_dump()` / `model_dump_json()` / `model_json_schema()`
