@@ -1,0 +1,66 @@
+# 第二周清单（W2 · 12/02–12/06，5 天压缩版）
+
+> W1 的「学」清单在 `docs/week1.md`（含知识点 → 教学日对照表）。
+> 本周压缩原因：12/01 补做 Day 6，所以 W2 只有 5 天；补课里 7 小时挪到了 W3。
+> 逐日细节见 `F:\Projects\personal-plan\roadmap.md` §4。
+
+---
+
+## Day 7 · pydantic v2 + typing 注解（12/02 三）
+
+**读**：pydantic v2 官方文档「Models」「Fields」「Validation Errors」；
+本仓库外材料：`F:\Projects\python-playground\notes\day7-pydantic.md`（12 节完整讲解）
+
+**学**
+- `BaseModel`：字段 = 带类型注解的类属性；构造即校验；自动无损类型转换
+- `Field`：`min_length/max_length/pattern/ge/gt/le/lt/default/default_factory/description`
+- `default` vs `default_factory`（可变默认值陷阱的 pydantic 版）
+- 三个校验入口：构造 / `model_validate(dict)` / **`model_validate_json(str)`**
+- 三个导出：`model_dump()` / `model_dump_json()` / `model_json_schema()`
+- `ValidationError`：`e.errors()` 的 `loc / msg / type / input / ctx`；
+  **`loc` 是元组、可能为空**（整段 JSON 错时 → 兜底 `(root)`）
+- `extra="ignore"`（默认）vs `extra="forbid"`
+  → 配置文件用 `forbid`，工具参数用默认 `ignore`
+- typing 速览：`X | None`、`list[X]`、`dict[str, X]`、`Literal[...]`、`type[X]`、`Callable[..., Any]`
+- 和 `dataclass` / C++ `struct` 的分工：**纯数据用 dataclass，外部输入用 BaseModel**
+
+**写**：`scripts/models.py`（5 个 TODO）
+1. `SearchArgs`：3 个字段（`query` 2–100 字符、`top_k` 1–20 默认 5、`scope` 三选一）
+2. `CalcArgs`：`expression` 至少 1 字符
+3. `format_errors()`：把 `e.errors()` 压成一行 `字段: 原因; 字段: 原因`，空 loc 用 `(root)`
+4. `validate_args()`：`model_validate_json(raw or "{}")`，失败返回 `(None, 说明)` 不抛异常
+5. `function_schema()`：拼成 OpenAI function calling 的 `{"type":"function", ...}`
+
+**自测**
+- 为什么说"模型是唯一事实来源"？改一个参数要动几处？
+- `Field(ge=1, le=20)` 除了校验，还产生了什么副作用？
+- 校验失败时，为什么不能把 `ValidationError` 直接抛给上层？
+
+**坑**：`loc` 是元组不是字符串；空 `loc` 不兜底会输出 `": Invalid JSON..."`；
+`model_validate` 吃字符串会 `TypeError`。
+
+**commit**：`day7: pydantic 参数模型 + 校验外壳 + schema 生成`
+
+---
+
+## Day 8–12 · 待补（每天开始前在这里加「学」）
+
+| 日期 | 主线 | 验收 |
+|---|---|---|
+| 12/03 四 | asyncio ①：coroutine / await / gather / create_task | 3 个请求真正并发 |
+| 12/04 五 | asyncio ②：超时 / 并发限制 / 异常传播 + `httpx.AsyncClient` | 10 并发带超时 |
+| 12/05 六 | 首次调 DeepSeek（非流式 → 流式）+ JSON 契约 | 终端里字一个个蹦 |
+| 12/06 日 | function calling 端到端 + **M1** + 简历 v0.5 + 70 家清单 + mock 测试 | M1 验收 |
+
+---
+
+## 本周新增的知识点 → 教学日（承接 `week1.md` 顶部那张表）
+
+| 语法 / 知识点 | 第一次用在哪 | 教在 |
+|---|---|---|
+| `BaseModel` / `Field` / `ValidationError` | Day 7 `models.py` | Day 7 |
+| `model_validate_json` / `model_dump` / `model_json_schema` | Day 7 | Day 7 |
+| `Literal[...]` | Day 7 `scope` | Day 7 |
+| `type[X]`（类本身当参数） | Day 7 `validate_args` | Day 7 |
+| `X \| None` 可选字段 | Day 7 `note` | Day 5 起已用，Day 7 正式讲 |
+| `default_factory` | Day 7 `tags` | Day 7 |
