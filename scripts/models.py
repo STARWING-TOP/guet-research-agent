@@ -91,7 +91,12 @@ def format_errors(err: ValidationError) -> str:
     不加兜底会输出 ": Invalid JSON: ..."（开头一个孤零零的冒号）。
     """
     # TODO(你·B1): 2 行
-    raise NotImplementedError("B1: 还没写 format_errors")
+    pairs = [
+        f"{'.'.join(str(x) for x in e['loc']) or '(root)'}: {e['msg']}"
+        for e in err.errors()
+    ]
+    return "; ".join(pairs)
+
 
 
 def validate_args(
@@ -118,12 +123,12 @@ def validate_args(
         return obj.model_dump(), None
     """
     # TODO(你·B2): 约 6 行
-    raise NotImplementedError("B2: 还没写 validate_args")
+    try:
+        obj = model_cls.model_validate_json(raw_json or "{}")
+    except ValidationError as e:
+        return None, format_errors(e)
+    return obj.model_dump(), None
 
-
-# ======================================================================
-# C 组：生成 function calling 需要的 JSON Schema
-# ======================================================================
 def function_schema(name: str, description: str, model_cls: type[BaseModel]) -> dict[str, Any]:
     """把"名字 + 描述 + 参数模型"拼成 OpenAI function calling 的格式。
 
@@ -151,12 +156,15 @@ def function_schema(name: str, description: str, model_cls: type[BaseModel]) -> 
     要当 prompt 来写（写清用途 + 什么时候该调 + 什么时候不该调）。
     """
     # TODO(你·C1): 1 行（是个多行 dict 字面量）
-    raise NotImplementedError("C1: 还没写 function_schema")
+    return {
+        "type": "function",
+        "function": {
+            "name": name,
+            "description": description,
+            "parameters": model_cls.model_json_schema(),
+        },
+    }
 
-
-# ======================================================================
-# demo：跑起来看非法参数是怎么被拦住的
-# ======================================================================
 def demo() -> None:
     print("=" * 72)
     print("1) 合法参数：默认值会被自动补上")
