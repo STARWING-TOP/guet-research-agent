@@ -62,8 +62,10 @@ async def fetch_sequential(tasks: list[tuple[str, float]]) -> list[str]:
     注意 `await` 写在 append 里面：**每个 await 都会等完才继续**，所以是串行。
     """
     # TODO(你·A1): 3 行
-    raise NotImplementedError("A1: 还没写 fetch_sequential")
-
+    results: list[str]=[]
+    for name,delay in tasks:
+         results.append(await fake_fetch(name,delay))
+    return results
 
 async def fetch_concurrent(tasks: list[tuple[str, float]]) -> list[str]:
     """**同时等**，返回结果列表（保持传入顺序）。
@@ -82,7 +84,9 @@ async def fetch_concurrent(tasks: list[tuple[str, float]]) -> list[str]:
         * `list(...)` 因为 gather 返回的是它自己的结果对象（可迭代，不是 list）。
     """
     # TODO(你·A2): 2 行
-    raise NotImplementedError("A2: 还没写 fetch_concurrent")
+    coros=[fake_fetch(name,delay)for name ,delay in tasks]
+    return list(await asyncio.gather(*coros))
+
 
 
 # ======================================================================
@@ -102,7 +106,7 @@ async def fetch_with_timeout(name: str, delay: float, timeout: float) -> str:
     （Python 3.11+ 就是内置的 `TimeoutError`，不用写 `asyncio.TimeoutError`）。
     """
     # TODO(你·B1): 1 行
-    raise NotImplementedError("B1: 还没写 fetch_with_timeout")
+    return await asyncio.wait_for(fake_fetch(name,delay),timeout=timeout)
 
 
 async def fetch_as_tasks(tasks: list[tuple[str, float]]) -> list[str]:
@@ -119,7 +123,9 @@ async def fetch_as_tasks(tasks: list[tuple[str, float]]) -> list[str]:
     注意 create_task 的返回值是 `Task` 对象（不是协程），可以 await，也可以 `.cancel()`。
     """
     # TODO(你·B2): 3 行
-    raise NotImplementedError("B2: 还没写 fetch_as_tasks")
+    jobs=[asyncio.create_task(fake_fetch(name,delay))for name,delay in tasks]
+    results =await asyncio.gather(*jobs)
+    return list(results)
 
 
 # ======================================================================
