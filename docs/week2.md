@@ -55,14 +55,57 @@
 
 ---
 
-## Day 8–12 · 待补（每天开始前在这里加「学」）
+## Day 8 · asyncio 基础（12/05 五）
+
+> **压缩说明**：原计划 asyncio 占两天（12/03+12/04），因补 Day 6/7 顺延，合并为一天。
+> 砍掉：`Semaphore` 并发限制、`CancelledError`、`gather(return_exceptions=True)` 的细节
+> —— W6 做流式 Web 撞到再补。
+
+**读**（共 40 分钟）：
+
+| # | 材料 | 读哪部分 | 时长 | 读完要能答 |
+|---|---|---|---|---|
+| 1 | `F:\Projects\python-playground\topics\t12_asyncio_minimal.py` | **直接跑 + 读**（5 个实验，带耗时打印） | 20 min | 为什么顺序 await 是 0.6s、gather 是 0.2s |
+| 2 | [Python 官方文档·协程与任务](https://docs.python.org/zh-cn/3/library/asyncio-task.html) | 「可等待对象」「运行协程」「并发运行任务」「超时」四小节 | 15 min | `create_task` 和 `gather` 的区别 |
+| 3 | 项目源码（只读） | `src/agent/llm.py` 里的重试与超时怎么写的 | 5 min | 现在为什么是同步的、W3 要怎么改 |
+
+本例**不读**：`asyncio.Queue`、`Semaphore`、`TaskGroup`、`uvloop`、`子进程`。
+
+**学**
+- 协程对象 ≠ 结果：`f()` 只造对象，`asyncio.run(f())` / `await f()` 才执行
+- 事件循环：单线程，靠 `await` 让出控制权来"同时"跑多个协程
+- **`async def` 不自动并发**：顺序 `await` 仍然是串行，耗时相加
+- `asyncio.gather(*coros)`：一次性挂上去一起等；**返回顺序 = 传入顺序**
+- `asyncio.create_task(coro)`：先启动拿到 `Task` 句柄，之后再 await / cancel
+- `asyncio.wait_for(coro, timeout=n)`：超时抛内置 `TimeoutError`（3.11+）
+- `await asyncio.sleep()` vs `time.sleep()`：后者会卡死整个事件循环
+- 为什么单线程能并发：I/O 等待时把控制权交回去，不是靠多线程
+
+**写**：`scripts/aio.py`（4 个 TODO）
+1. `fetch_sequential()`：顺序 `await`，3 行
+2. `fetch_concurrent()`：`gather` + 解包，2 行
+3. `fetch_with_timeout()`：`wait_for`，1 行
+4. `fetch_as_tasks()`：`create_task` 列表 + `gather`，3 行
+
+**自测**
+- 写了 `async def`，两个请求就会自动并发吗？为什么？
+- `gather` 返回的顺序是"完成顺序"还是"传入顺序"？
+- 为什么不能在协程里用 `time.sleep()`？
+
+**坑**：忘了 `await` → 拿到协程对象、函数体永不执行；`gather` 要 `*coros` 解包；
+`asyncio.run()` 不能嵌套调用（已有事件循环时要用 `create_task`）。
+
+**commit**：`day8: asyncio 并发与超时`
+
+---
+
+## Day 9–12 · 待补（每天开始前在这里加「学」）
 
 | 日期 | 主线 | 验收 |
 |---|---|---|
-| 12/03 四 | asyncio ①：coroutine / await / gather / create_task | 3 个请求真正并发 |
-| 12/04 五 | asyncio ②：超时 / 并发限制 / 异常传播 + `httpx.AsyncClient` | 10 并发带超时 |
-| 12/05 六 | 首次调 DeepSeek（非流式 → 流式）+ JSON 契约 | 终端里字一个个蹦 |
-| 12/06 日 | function calling 端到端 + **M1** + 简历 v0.5 + 70 家清单 + mock 测试 | M1 验收 |
+| 12/06 六 | 首次调 DeepSeek（非流式 → 流式）+ function calling + **M1** | M1 验收 |
+| 12/07 日 | 简历 v0.5 + 70 家清单 + mock 测试 | 简历半页 |
+| 12/08 一 | W3 开始：hello-agents 1–2 章 | — |
 
 ---
 
