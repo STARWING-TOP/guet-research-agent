@@ -99,13 +99,55 @@
 
 ---
 
-## Day 9–12 · 待补（每天开始前在这里加「学」）
+## Day 9 · 首次调 DeepSeek API（M1，12/06 六）
+
+**读**（共 45 分钟）：
+
+| # | 材料 | 读哪部分 | 时长 | 读完要能答 |
+|---|---|---|---|---|
+| 1 | `F:\Projects\python-playground\topics\t13_api_first_call.py` | **直接跑**（4 个实验，花约 ¥0.002） | 15 min | 三段：非流式、流式逐字、function calling 两轮 |
+| 2 | `F:\Projects\python-playground\notes\day9-api.md` | **§3（function calling 两跳）必读**，§2 / §4 次之 | 20 min | 为什么必须把 assistant 消息回填 |
+| 3 | 项目源码 `src/agent/agent.py`（86 行） | 找三处：`msg.tool_calls`、`messages.append`、`continue` | 10 min | 这 86 行和实验 3 的对应关系 |
+
+**本例不读**：`openai` SDK 的 async 版本、`Responses API`、`assistant API`、微调。
+
+**学**
+- API = 一个函数：`(messages, tools) -> message`；**模型无状态**，每次全量发历史
+- messages 四角色：`system` / `user` / `assistant` / `tool`
+- function calling 两跳：模型只返回"调谁、什么参数"，**执行是你的代码**
+- **必须**把 assistant 消息（含 `tool_calls`）原样回填，否则模型重复调用、死循环
+- `arguments` 是 **JSON 字符串**，要 `json.loads`；`tool_call_id` 靠 `tc.id` 对号
+- 流式：`stream=True` + `stream_options={"include_usage": True}`；
+  看**首字延迟**（实测 0.17s）而不是总耗时（0.35s）
+- 成本：输入 2 元/百万 token、输出 8 元/百万；一次 agent 任务 ≈ ¥0.003
+- 为什么 `llm.py` 返回**原始对象**而不是字符串：上层要拿 `tool_calls` 做决策
+
+**写**（明天早上）：`scripts/api_client.py`（3 个 TODO + 离线 mock 测试）
+1. `chat(messages) -> str`：非流式，返回 content
+2. `stream_chat(messages) -> Iterator[str]`：流式，yield 每一块（复用 Day 8 的生成器）
+3. `estimate_cost(usage) -> float`：按单价算钱
+
+> **测试不打真 API**：用 `httpx.MockTransport` 造假响应（补课清单第 4 项 mock 的第一次实战）。
+> 真实调用只在 `demo()` 里跑一次。
+
+**自测**
+- 模型有"记忆"吗？多轮对话怎么实现？
+- function calling 里谁执行了函数？
+- 为什么把 assistant 的 `tool_calls` 塞回历史是必须的？
+
+**坑**：`arguments` 当 dict 用 → `TypeError`；`tool_call_id` 对不上 → 400；
+tool 的 `content` 给 dict → 400；流式忘加 `include_usage` → `usage` 是 None。
+
+**commit**：`day9: DeepSeek 首次调用 + 流式 + function calling（M1）`
+
+---
+
+## Day 10–12 · 待补（每天开始前在这里加「学」）
 
 | 日期 | 主线 | 验收 |
 |---|---|---|
-| 12/06 六 | 首次调 DeepSeek（非流式 → 流式）+ function calling + **M1** | M1 验收 |
-| 12/07 日 | 简历 v0.5 + 70 家清单 + mock 测试 | 简历半页 |
-| 12/08 一 | W3 开始：hello-agents 1–2 章 | — |
+| 12/07 日 | 简历 v0.5 + 70 家清单 + mock 测试巩固 | 简历半页 |
+| 12/08 一 | W3 开始：hello-agents 1–2 章 + ReAct 第 1 遍 | — |
 
 ---
 
