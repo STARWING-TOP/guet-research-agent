@@ -92,7 +92,11 @@ def chat(
         or ""                                  → None 兜底成空字符串（类型注解要求返回 str）
     """
     # TODO(你·A1): 约 6 行
-    raise NotImplementedError("A1: 还没写 chat")
+    resp=client.chat.completions.create(
+        model=model,
+        messages=messages,
+    )
+    return resp.choices[0].message.content or""
 
 
 # ======================================================================
@@ -128,8 +132,13 @@ def stream_chat(
     返回生成器才能"要多少算多少"。这是 Day 5 学的惰性求值的实际用途。
     """
     # TODO(你·B1): 约 5 行
-    raise NotImplementedError("B1: 还没写 stream_chat")
-
+    stream = client.chat.completions.create(
+        model=model, messages=messages, stream=True
+    )
+    for chunk in stream:
+        if chunk.choices and chunk.choices[0].delta.content:
+            yield chunk.choices[0].delta.content
+   
 
 # ======================================================================
 # C 组：算钱
@@ -150,7 +159,10 @@ def estimate_cost(prompt_tokens: int, completion_tokens: int) -> float:
     为什么要除以 1_000_000：官网是按"百万 token"报价的。
     """
     # TODO(你·C1): 2 行
-    raise NotImplementedError("C1: 还没写 estimate_cost")
+    return (prompt_tokens / 1_000_000 * PRICE_INPUT_PER_M
+                    + completion_tokens / 1_000_000 * PRICE_OUTPUT_PER_M)
+    
+    
 
 
 # ======================================================================
