@@ -142,12 +142,55 @@ tool 的 `content` 给 dict → 400；流式忘加 `include_usage` → `usage` �
 
 ---
 
-## Day 10–12 · 待补（每天开始前在这里加「学」）
+## Day 10 · 手写 ReAct 循环（第 1 遍，12/08 一 · W3 开始）
+
+> W3 主线：hello-agents 1–4 章 + **ReAct 手写 2 遍**。今天是第 1 遍，**可以对着
+> `src/agent/agent.py` 写**；12/13 的第 2 遍必须合上它从零写（那是 M2 的验收）。
+
+**读**（共 45 分钟）：
+
+| # | 材料 | 读哪部分 | 时长 | 读完要能答 |
+|---|---|---|---|---|
+| 1 | `F:\Projects\python-playground\notes\day10-react.md` | §1–§4（为什么要循环 / 四角色 / 两跳 / 回填） | 20 min | 为什么不回填 assistant 会死循环 |
+| 2 | 项目源码 `src/agent/agent.py`（86 行） | 逐行读，重点看 `messages.append` 两处 | 15 min | 那 86 行里哪三行是"心脏" |
+| 3 | hello-agents 第 1–2 章（概述 + 大模型基础） | 只读概念，跳过代码 | 10 min | agent = 模型 + 循环 + 工具，三者缺一不可 |
+
+**学**
+- ReAct = **Reason + Act 交替**：想 → 调工具 → 看结果 → 再想 → 直到不再需要工具
+- messages 四角色：`system` / `user` / `assistant` / `tool`；**模型无状态，每轮全量重发**
+- 想一步的关键判断：`if not msg.tool_calls:` → 这就是最终答案
+- **assistant 回填**（含 `tool_calls`）：不回填 → 模型看不到自己发起过调用 → 重复调 → 死循环且不报错
+- **tool 回填**：`{"role": "tool", "tool_call_id": tc.id, "content": str}`，id 必须对上
+- 工具执行**永远不抛异常**：包成 `{"error": ...}` 回给模型，它自己决定重试还是换路
+- `max_steps` 兜底：模型一直要工具时强制停下，返回"建议拆小问题"
+- 依赖注入：`ask(messages, tools) -> Message` 传进来，测试才能用假模型（Day 9 的 mock 思路）
+
+**写**：`scripts/react.py`（3 个 TODO）
+1. `call_tool(name, args)`：查表 → `json.loads` → 调用 → 异常包成错误串（8 行）
+2. `run_agent()` 里的 assistant 回填（约 14 行）
+3. `run_agent()` 里的执行 + tool 回填（约 6 行）
+
+**自测**
+- 为什么必须把 assistant 消息（含 `tool_calls`）回填？不回填会怎样？
+- 工具抛异常时，为什么返回错误字符串而不是抛出去？
+- 模型连续 8 轮都在要工具，会发生什么？这个保护叫什么？
+
+**坑**：忘了 `tool_calls` 回填 → 死循环且不报错；`arguments` 当 dict 用 → `TypeError`；
+`tool_call_id` 对不上 → 真实 API 返回 400。
+
+**commit**：`day10: 手写 ReAct 循环 v1`
+
+---
+
+## Day 11–12 · 待补（每天开始前在这里加「学」）
 
 | 日期 | 主线 | 验收 |
 |---|---|---|
-| 12/07 日 | 简历 v0.5 + 70 家清单 + mock 测试巩固 | 简历半页 |
-| 12/08 一 | W3 开始：hello-agents 1–2 章 + ReAct 第 1 遍 | — |
+| 12/09 二 | 正则 + loguru（补课）→ 顺带做 100 chunk 语料小样本 | 能清洗一段脏文本 |
+| 12/10 三 | ReAct 第 2 遍（合上 agent.py）+ Plan-and-Solve 对比 | M2 冲刺 |
+| 12/11 四 | **垂域定稿（硬截止）** + 语料抓取 | 垂域一页纸 |
+| 12/12 六 | LLM 原理 4h（attention / KV cache / 位置编码） | 两张面试卡 |
+| 12/13 日 | **M2 验收** + 提示词工程 2h | 2 份 <200 行实现 |
 
 ---
 
