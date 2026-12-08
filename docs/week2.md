@@ -152,7 +152,7 @@ tool 的 `content` 给 dict → 400；流式忘加 `include_usage` → `usage` �
 | # | 材料 | 读哪部分 | 时长 | 读完要能答 |
 |---|---|---|---|---|
 | 1 | `F:\Projects\python-playground\notes\day10-react.md` | §1–§4（为什么要循环 / 四角色 / 两跳 / 回填） | 20 min | 为什么不回填 assistant 会死循环 |
-| 2 | 项目源码 `src/agent/agent.py`（86 行） | 逐行读，重点看 `messages.append` 两处 | 15 min | 那 86 行里哪三行是"心脏" |
+| 2 | 项目源码 `src/agent/agent.py`（86 行） | 逐行读；重点第 42/47/50/74/77/80 行（循环、分支、两次回填、两个出口） | 15 min | 它为什么用 `if msg.tool_calls` + `continue`，而不是 `if not ...` |
 | 3 | hello-agents 第 1–2 章（概述 + 大模型基础） | 只读概念，跳过代码 | 10 min | agent = 模型 + 循环 + 工具，三者缺一不可 |
 
 **学**
