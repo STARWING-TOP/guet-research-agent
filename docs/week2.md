@@ -199,7 +199,53 @@ tool 的 `content` 给 dict → 400；流式忘加 `include_usage` → `usage` �
 
 ---
 
-## Day 11–12 · 待补（每天开始前在这里加「学」）
+## Day 11 · 正则 + 语料小样本（12/09 二）
+
+**读**（20 分钟）：
+
+| # | 材料 | 读哪部分 | 读完要能答 |
+|---|---|---|---|
+| 1 | `F:\Projects\python-playground\notes\day11-regex.md` | §1–§4（六个概念 + 五个清洗模式） | 为什么 `.*?` 洗标签不安全 |
+| 2 | `scripts\clean_corpus.py` 顶部 docstring | 4 个 TODO 的要求 | 清洗顺序为什么不能反 |
+
+**学**
+- 正则六个概念：字符类 / 量词 / **非贪婪 `*?`** / 分组与 `(?: )` / 锚点与 `re.M` / 转义
+- 五个清洗模式：front matter、HTML 标签、图片、链接留文字、空白归一
+- **顺序**：front matter → 行内标记 → 空白（顺序错会互相破坏）
+- `[^>]+` 比 `.*?` 安全（不会跨标签吞）；`re.compile` 用于循环里反复匹配
+- 能用 `str.replace` 就别用正则（快 5 倍）
+
+**写**：`scripts/clean_corpus.py`（4 个 TODO）
+1. `strip_front_matter`（1 行）
+2. `strip_inline_markup`（5 行）
+3. `normalize_whitespace`（3 行）
+4. `clean_text`（4 行，把前三个按顺序串起来）
+
+**验收**：`uv run pytest -q` → **235 passed**；然后跑一遍真实语料
+
+```powershell
+uv run python scripts/clean_corpus.py --src data/raw/chroma-docs --out data/raw/chunks.jsonl --target 100
+```
+
+**语料已就位**（12/09 下载，137 个 md/mdx，768 KB）：
+- 全量可切 **1547 块**，中位长度 512 字符（目标 200–2000 ✓）
+- 100 块样例已生成在 `data/raw/chunks.jsonl`（gitignored）
+
+**今天发现的真实问题（写进 W4 的改进清单）**
+1. `mintlify/guides/build/agentic-search.mdx` 里混进了一大段**文学批评论文的参考文献**（不是 Chroma 文档）
+   → 说明真实语料永远是脏的，**必须抽查**；W4 加"参考文献/目录"过滤
+2. Markdown **表格被 512 字固定切片切断**（`| Equal | == |` 这种半行）
+   → W4 改成**按标题切分**（语义切分），而不是固定长度
+3. `agentic-search.mdx` 一个文件产出 80 块（占样例 80%）
+   → 语料分布不均，按标题切 + 每文件块数上限可解决
+
+**坑**：`re.sub(r"^$", "", text)` 不加 `re.M` 什么都不做；先处理链接再删图片会留下孤立的 `!`。
+
+**commit**：`day11: 正则清洗 + 100 chunk 语料`
+
+---
+
+## Day 12 · 待补（每天开始前在这里加「学」）
 
 | 日期 | 主线 | 验收 |
 |---|---|---|
