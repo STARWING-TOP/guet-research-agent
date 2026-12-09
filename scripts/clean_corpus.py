@@ -82,7 +82,7 @@ def strip_front_matter(text: str) -> str:
     也别用贪婪的 `.*`，那会一口吞到文件里最后一个 `---`。
     """
     # TODO(你·A1): 1 行
-    raise NotImplementedError("A1: 还没写 strip_front_matter")
+    return re.sub(r"\A---\s*\n.*?\n---\s*\n", "", text, flags=re.S)
 
 
 def strip_inline_markup(text: str) -> str:
@@ -115,7 +115,12 @@ def strip_inline_markup(text: str) -> str:
     为什么用 `[^\\]]+` 而不是 `.+?`：前者遇到 `]` 就停，不会跨到下一个链接里。
     """
     # TODO(你·A2): 5 行
-    raise NotImplementedError("A2: 还没写 strip_inline_markup")
+    text = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", text)
+    text = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", text)
+    text = re.sub(r"<[^>]+>", "", text)
+    text = re.sub(r"\*\*([^*]+)\*\*", r"\1", text)
+    return re.sub(r"`([^`]+)`", r"\1", text)
+    
 
 
 def normalize_whitespace(text: str) -> str:
@@ -138,7 +143,10 @@ def normalize_whitespace(text: str) -> str:
     坑：`re.sub(r"^$", "", text)` 在没加 `re.M` 时什么都不做（`^`/`$` 只匹配整体首尾）。
     """
     # TODO(你·A3): 3 行
-    raise NotImplementedError("A3: 还没写 normalize_whitespace")
+    text = re.sub(r"[ \t]+$", "", text, flags=re.M)
+    text = re.sub(r"\n{3,}", "\n\n", text)
+    return text.strip()
+
 
 
 # ======================================================================
@@ -167,7 +175,10 @@ def clean_text(text: str) -> str:
     `` `([^`]+)` `` 会把三引号当成行内代码处理，把 ``` 配错对。
     """
     # TODO(你·B1): 4 行
-    raise NotImplementedError("B1: 还没写 clean_text")
+    text = strip_front_matter(text)
+    text = re.sub(r"(?m)^```[a-zA-Z]*\s*$", "", text)
+    text = strip_inline_markup(text)
+    return normalize_whitespace(text)
 
 
 # ======================================================================
