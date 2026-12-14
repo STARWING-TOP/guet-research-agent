@@ -2,7 +2,7 @@
 
 跑法：
     uv run pytest tests/test_react.py -q     # 只跑今天这 22 条（**全离线，不花钱**）
-    uv run pytest -q                         # 全量：写完应该是 210 passed
+    uv run pytest -q                         # 全量：写完应该是 235 passed
     uv run python scripts/react.py           # demo：用假模型跑一遍完整循环
 
 今天写的是**整个项目的心脏**：86 行那个 `agent.py` 的等价物。
@@ -11,9 +11,9 @@
 
 3 个 TODO：
 
-    起点（骨架原样，3 条测试自带就绿）                      188 → 191
-    A 组 call_tool()：执行工具 + 异常兜底                     191 → 197
-    B 组 循环：assistant 回填 + 执行 + tool 回填              197 → 210
+    起点（骨架原样，3 条测试自带就绿）                      213 → 216
+    A 组 call_tool()：执行工具 + 异常兜底                     216 → 222
+    B 组 循环：assistant 回填 + 执行 + tool 回填              222 → 235
 
 C++ 对照：
     回调 / 接口（virtual）         → 今天用"传一个函数进来"（依赖注入）
@@ -143,14 +143,7 @@ def call_tool(name: str, arguments: str) -> str:
     注意最后那个 `except Exception`：不要写裸 `except:`（Day 4 学的，会吞 Ctrl+C）。
     """
     # TODO(你·A1): 约 8 行
-    func = TOOLS.get(name)
-    if func is None:
-        return json.dumps({"error":f"未知工具:{name}"},ensure_ascii=False)
-    try:
-        args=json.loads(arguments or "{}")
-        return func(**args)
-    except Exception as e:
-        return json.dumps({"error":f"{type(e).__name__}:{e}"},ensure_ascii=False)
+    raise NotImplementedError("A1: 还没写 call_tool")
 
 
 # ======================================================================
@@ -210,43 +203,11 @@ def run_agent(
         * `messages.append` 的 assistant 消息里**必须**带 tool_calls —— 少了就死循环。
         * tool 消息里的 `tool_call_id` 必须是 `tc.id` —— 对不上真实 API 会 400。
     """
-    # TODO(你·B1): 初始化 messages + 循环 + 分支判断（**你原来缺的就是这一段外壳**）
-    messages: list[dict[str, Any]] = [
-        {"role": "system", "content": SYSTEM_PROMPT},
-        {"role": "user", "content": question},
-    ]
-    tools = tool_specs()
+    # TODO(你·B1): 初始化 messages + 循环 + assistant 回填（约 14 行）
+    # TODO(你·B2): 执行工具 + tool 回填（约 6 行）
+    raise NotImplementedError("B1/B2: 还没写 run_agent")
 
-    for step in range(1, max_steps + 1):
-        msg = ask(messages, tools)
 
-        # 没有工具请求 = 这就是最终答案，直接返回（出口 ①）
-        if not msg.tool_calls:
-            return {"answer": msg.content or "", "steps": step}
-
-        # TODO(你·B2): assistant 回填 + 执行工具 + tool 回填
-        messages.append({
-            "role": "assistant",
-            "content": msg.content or "",
-            "tool_calls": [
-                {
-                    "id": tc.id,
-                    "type": "function",
-                    "function": {"name": tc.name, "arguments": tc.arguments},
-                }
-                for tc in msg.tool_calls
-            ],
-        })
-
-        for tc in msg.tool_calls:
-            result = call_tool(tc.name, tc.arguments)
-            messages.append({
-                "role": "tool",
-                "tool_call_id": tc.id,
-                "content": result,
-            })
-
-    return {"answer": f"达到最大步数 {max_steps} 仍未得出结论", "steps": max_steps}
 # ======================================================================
 # demo：用一个"脚本化的假模型"跑完整循环（不花钱、不出网）
 # ======================================================================
