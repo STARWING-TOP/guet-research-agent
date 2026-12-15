@@ -43,8 +43,13 @@ packages = ["src/agent"]
 # RTX 5050 是 Blackwell(sm_120)，必须用 cu128 的 PyTorch，
 # 装错版本会报 "no kernel image is available for execution on the device"
 [[tool.uv.index]]
+name = "tuna"
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+default = true
+
+[[tool.uv.index]]
 name = "pytorch-cu128"
-url = "https://download.pytorch.org/whl/cu128"
+url = "https://mirror.sjtu.edu.cn/pytorch-wheels/cu128"  # 官方源在国内只有 0.1MB/s，用 SJTU 镜像（6.7MB/s）
 explicit = true
 
 [tool.uv.sources]
