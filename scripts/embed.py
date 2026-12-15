@@ -84,7 +84,15 @@ def encode_texts(
         np.vstack(out)            ← 把若干个 (k, dim) 竖着摞成 (n, dim)
     """
     # TODO(你·A1): 约 8 行
-    raise NotImplementedError("A1: 还没写 encode_texts")
+    out: list[np.ndarray] = []
+    for i in range(0, len(texts), batch_size):
+        batch = texts[i : i + batch_size]
+        vecs = encoder(batch)
+        out.append(np.asarray(vecs, dtype=np.float32))
+    if not out:
+        return np.zeros((0, DIM), dtype=np.float32)
+    return np.vstack(out)
+
 
 
 # ======================================================================
