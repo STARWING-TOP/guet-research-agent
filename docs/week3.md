@@ -38,6 +38,8 @@
 1. `encode_texts(encoder, texts, batch_size)` —— 分批编码 → `(n, 1024)` float32
 2. `cosine_topk(query_vec, matrix, k)` —— 归一化 → 点积 → 排序取 top-k
 
+**环境已就绪（12/15 实测）**：torch 2.11.0+cu128（CUDA 可用，RTX 5050）、bge-m3 模型在 `data/models/bge-m3`（2166MB，gitignored）、跨语言相似度实测 0.94 / 0.43。
+
 **验收**
 ```powershell
 uv run pytest -q            # 238 → 251
