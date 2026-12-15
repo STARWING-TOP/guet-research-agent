@@ -163,7 +163,9 @@ def main() -> int:
 
     from sentence_transformers import SentenceTransformer  # 延迟导入，测试不需要
 
-    model = SentenceTransformer(MODEL_NAME)
+    # 本地目录优先（离线也能跑）；没有就走模型名，从 HF 下载
+    local = Path(__file__).resolve().parents[1] / "data" / "models" / "bge-m3"
+    model = SentenceTransformer(str(local) if local.is_dir() else MODEL_NAME)
     vectors = encode_texts(model.encode, [c["text"] for c in chunks])
     save_index(args.out, chunks, vectors)
     print(f"向量形状 {vectors.shape} → {args.out}")
