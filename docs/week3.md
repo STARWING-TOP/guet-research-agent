@@ -53,7 +53,41 @@ uv run python scripts/embed.py --limit 100   # 生成 data/index/embeddings.npz
 
 ---
 
-## Day 14–18 · 待补（每天开始前在这里加「学」）
+## Day 14 · Chroma 建库 + search（12/16 二）
+
+**读**（15 分钟）：
+
+| # | 材料 | 读哪部分 | 读完要能答 |
+|---|---|---|---|
+| 1 | `scripts\vectorstore.py` 顶部 docstring | 2 个 TODO + 三条重点 | `distance` 和相似度什么关系 |
+| 2 | 昨天 `data/index/embeddings.npz` | shape (100, 1024) | 向量存在哪、怎么来的 |
+
+**学**
+- `chromadb.PersistentClient(path=...)` 持久化；`get_or_create_collection` 建集合（名字 3-512 字符）
+- `collection.add(ids=, embeddings=, documents=, metadatas=)`：**id 必须唯一**（`source#index`）
+- `collection.query(query_embeddings=[q], n_results=k)` → 外层 list（支持批量）
+- **`distance` 越小越像**（cosine 距离 = 1 − 相似度）→ `score = 1 - distance`，排序升序
+- metadata 必须存 `source` → 后面引用 `[1][2]` 靠它
+- 重跑前 `delete_collection`，否则 DuplicateID
+
+**写**：`scripts/vectorstore.py`（2 个 TODO）
+1. `index_chunks`（~8 行）—— 数量校验 + id 生成 + add
+2. `search`（~10 行）—— query + 摊平 + score + 排序
+
+**验收**
+```powershell
+uv run --extra rag pytest -q        # 254 → 267
+uv run --extra rag python scripts/vectorstore.py   # 查 "how to create a collection"
+```
+
+**坑**：Chroma 返回的是 `distance` 不是相似度；`query_embeddings=[q]` 外层要再包一层；
+`zip` 要写 `strict=True`（ruff B905）。
+
+**commit**：`day14: Chroma 建库 + search`
+
+---
+
+## Day 15–18 · 待补（每天开始前在这里加「学」）
 
 | 日期 | 主线 | 验收 |
 |---|---|---|
