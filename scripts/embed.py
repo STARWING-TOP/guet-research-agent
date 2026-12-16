@@ -130,8 +130,14 @@ def cosine_topk(
     为什么用点积而不是真的套余弦公式：因为归一化了 |a|=|b|=1，
     cos(a,b)=a·b，省掉一次除法。
     """
-    # TODO(你·B1): 约 6 行
-    raise NotImplementedError("B1: 还没写 cosine_topk")
+    # TODO(你·B1): 约 6 
+    q = query_vec / (np.linalg.norm(query_vec) + 1e-12)
+    m = matrix / (np.linalg.norm(matrix, axis=1, keepdims=True) + 1e-12)
+    scores = m @ q
+    order = np.argsort(scores)[::-1][:k]
+    return [(int(i), float(scores[i])) for i in order]
+
+   
 
 
 # ======================================================================
