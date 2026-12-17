@@ -33,6 +33,9 @@ MODEL_NAME = "BAAI/bge-m3"
 DIM = 1024
 BATCH_SIZE = 8
 
+ROOT = Path(__file__).resolve().parents[1]
+"""项目根目录（相对路径都从它算）。"""
+
 # DataLoader 式编码器：输入 list[str]，输出 (n, dim) 的数组
 Encoder = Any
 
@@ -164,8 +167,8 @@ def load_index(path: Path) -> dict[str, np.ndarray]:
 # ======================================================================
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--chunks", default=Path("data/raw/chunks.jsonl"), type=Path)
-    parser.add_argument("--out", default=Path("data/index/embeddings.npz"), type=Path)
+    parser.add_argument("--chunks", default=ROOT / "data/raw/chunks.jsonl", type=Path)
+    parser.add_argument("--out", default=ROOT / "data/index/embeddings.npz", type=Path)
     parser.add_argument("--limit", default=100, type=int)
     args = parser.parse_args()
 

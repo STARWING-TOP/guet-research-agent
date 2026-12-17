@@ -46,6 +46,9 @@ from chromadb.api.models.Collection import Collection
 COLLECTION_NAME = "chroma-docs"
 """集合名：3–512 字符、字母数字开头结尾，只能含 a-zA-Z0-9._-"""
 
+ROOT = Path(__file__).resolve().parents[1]
+"""项目根目录。所有相对路径都从它算起 —— 这样在任何工作目录下运行都找得到文件。"""
+
 
 # ======================================================================
 # 已写好：建一个 collection（cosine 距离）
@@ -185,13 +188,13 @@ def load_inputs(chunks_path: Path, vectors_path: Path) -> tuple[list[dict[str, A
 # ======================================================================
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--index-dir", default=Path("data/index/chroma"), type=Path)
+    parser.add_argument("--index-dir", default=ROOT / "data/index/chroma", type=Path)
     parser.add_argument("--query", default="how to create a collection")
     parser.add_argument("--k", default=5, type=int)
     args = parser.parse_args()
 
     chunks, vectors = load_inputs(
-        Path("data/raw/chunks.jsonl"), Path("data/index/embeddings.npz")
+        ROOT / "data/raw/chunks.jsonl", ROOT / "data/index/embeddings.npz"
     )
     print(f"{len(chunks)} 条 chunks，{vectors.shape} 向量")
 
@@ -208,7 +211,7 @@ def main() -> int:
     # 查询向量：临时用 bge-m3（真实模型 2.2GB，这里复用昨天那份）
     from sentence_transformers import SentenceTransformer
 
-    local = Path(__file__).resolve().parents[1] / "data" / "models" / "bge-m3"
+    local = ROOT / "data" / "models" / "bge-m3"
     model = SentenceTransformer(str(local))
     q = model.encode([args.query], normalize_embeddings=True)[0]
 

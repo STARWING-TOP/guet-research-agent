@@ -40,6 +40,9 @@ RERANK_DEPTH = 20
 TOP_K = 5
 """精排后留下几条交给模型。"""
 
+ROOT = Path(__file__).resolve().parents[1]
+"""项目根目录（相对路径都从它算）。"""
+
 Scorer = Callable[[list[list[str]]], Any]
 """打分器：输入 [[query, text], ...]，输出一组分数（每个 pair 一个）。"""
 
@@ -116,17 +119,17 @@ def main() -> int:
     from sentence_transformers import CrossEncoder, SentenceTransformer  # noqa: PLC0415
     from vectorstore import make_collection, search  # noqa: PLC0415
 
-    client = chromadb.PersistentClient(path="data/index/chroma")
+    client = chromadb.PersistentClient(path=str(ROOT / "data/index/chroma"))
     collection = make_collection(client)
 
-    local_embed = Path(__file__).resolve().parents[1] / "data" / "models" / "bge-m3"
+    local_embed = ROOT / "data" / "models" / "bge-m3"
     embed = SentenceTransformer(str(local_embed))
     q = embed.encode([args.query], normalize_embeddings=True)[0]
     candidates = search(collection, q, k=args.depth)
     print(f"粗召回 {len(candidates)} 条（Chroma）")
 
     # ② 精排（cross-encoder）
-    local_rerank = Path(__file__).resolve().parents[1] / "data" / "models" / "bge-reranker-v2-m3"
+    local_rerank = ROOT / "data" / "models" / "bge-reranker-v2-m3"
     reranker = CrossEncoder(str(local_rerank))
     ranked = rerank(reranker.predict, args.query, candidates, k=TOP_K)
     print(f"精排后取 {len(ranked)} 条\n")
