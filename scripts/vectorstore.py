@@ -98,8 +98,17 @@ def index_chunks(
     坑：如果你重复调用 add 同样的 id，Chroma 会报 "DuplicateID"; 重跑时先删集合。
     """
     # TODO(你·A1): 约 8 行
-    raise NotImplementedError("A1: 还没写 index_chunks")
+    if len(chunks)!=len(vectors):
+        raise ValueError("chunks和vectors数量不一致")
+    ids=[f"{c['source']}#{c['index']}"for c in chunks]
+    collection.add(
+        ids=ids,
+        embeddings=np.asarray(vectors,dtype=np.float32),
+        documents=[c["text"]for c in chunks],
+        metadatas=[{"source":c["source"]}for c in chunks],
 
+    )
+    return len(chunks)
 
 # ======================================================================
 # B 组：检索
@@ -143,7 +152,19 @@ def search(
     Chroma 对 numpy 标量有时不认。
     """
     # TODO(你·B1): 约 10 行
-    raise NotImplementedError("B1: 还没写 search")
+    result = collection.query(
+            query_embeddings=[list(map(float, query_vec))],
+            n_results=k,
+        )
+    docs = result["documents"][0]
+    metas = result["metadatas"][0]
+    dists = result["distances"][0]
+    out = [
+            {"text": d, "source": m["source"], "score": 1.0 - float(dist)}
+            for d, m, dist in zip(docs, metas, dists, strict=True)
+        ]
+    return sorted(out, key=lambda x: x["score"], reverse=True)
+
 
 
 # ======================================================================
