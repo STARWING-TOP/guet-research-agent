@@ -87,7 +87,35 @@ uv run --extra rag python scripts/vectorstore.py   # 查 "how to create a collec
 
 ---
 
-## Day 15–18 · 待补（每天开始前在这里加「学」）
+## Day 15 · rerank（cross-encoder）（12/17 三）
+
+**读**（15 分钟）：`F:\Projects\python-playground\notes\day15-rerank.md` §1–§4
+
+**学**
+- bi-encoder（bge-m3）：分开编码、可预计算、**快但糙** → "意思像"不等于"切题"
+- cross-encoder（bge-reranker）：**问题和文档拼在一起**过模型，逐对打分 → **准但慢**
+- 两阶段：粗召回 20（Chroma）→ 精排 5（reranker）
+- `bge-reranker-v2-m3`：XLM-R + 1 维分类头，输出 **logit**（可正可负，越大越相关）
+- `{**c, "rerank_score": s}`：字典展开加字段、**不改原对象**
+- `zip(..., strict=True)`：个数不齐要报错，别悄悄少算
+
+**写**：`scripts/rerank.py`（1 个 TODO，约 6 行）
+- `rerank(scorer, query, candidates, k)`：pairs → 打分 → 加字段 → 排序 → 取前 k
+
+**验收**
+```powershell
+uv run --extra rag pytest -q        # 270 → 279
+uv run --extra rag python scripts/rerank.py
+```
+
+**坑**：空候选要早退（别白调 scorer）；排序前不用 sigmoid（logit 大小已够排序）；
+`{**c, ...}` 是新字典，不会污染调用方数据。
+
+**commit**：`day15: cross-encoder rerank`
+
+---
+
+## Day 16–18 · 待补（每天开始前在这里加「学」）
 
 | 日期 | 主线 | 验收 |
 |---|---|---|
