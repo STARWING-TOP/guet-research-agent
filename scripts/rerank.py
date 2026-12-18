@@ -101,7 +101,15 @@ def rerank(
     这是好事（调用方的数据不被污染）。
     """
     # TODO(你·A1): 约 6 行
-    raise NotImplementedError("A1: 还没写 rerank")
+    if not candidates:
+        return[]
+    pairs =make_pairs(query,candidates)
+    scores= scorer(pairs)
+    ranked=[
+        {**c,"rerank_score":float(s)}
+        for c,s in zip(candidates,scores,strict=True)
+    ]
+    return sorted(ranked,key=lambda x:x["rerank_score"],reverse=True)[:k]
 
 
 # ======================================================================
