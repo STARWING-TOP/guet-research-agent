@@ -57,7 +57,8 @@ def hit_at_k(sources: list[str], gold_sources: list[str], k: int) -> bool:
         any(...)          有任意一条为真就返回 True
     """
     # TODO(你·A1): 1 行
-    raise NotImplementedError("A1: 还没写 hit_at_k")
+    return any(s in set(gold_sources)for s in sources[:k])
+
 
 
 def reciprocal_rank(sources: list[str], gold_sources: list[str], k: int = 5) -> float:
@@ -80,7 +81,12 @@ def reciprocal_rank(sources: list[str], gold_sources: list[str], k: int = 5) -> 
         循环结束了还没 return    说明没命中 → 0.0
     """
     # TODO(你·A2): 约 5 行
-    raise NotImplementedError("A2: 还没写 reciprocal_rank")
+    gold=set(gold_sources)
+    for rank ,source in enumerate(sources[:k],start=1):
+        if source in gold:
+            return 1.0/rank
+    return 0.0
+   
 
 
 # ======================================================================
