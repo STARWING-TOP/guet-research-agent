@@ -87,7 +87,7 @@ src/agent/      核心代码
 eval/           评测集与脚本
 data/raw/       原始语料（不进 git）
 data/index/     向量库（不进 git）
-docs/           学习清单与笔记
+docs/           学习清单与笔记（语料说明见 docs/corpus.md）
 tests/          测试
 ```
 
