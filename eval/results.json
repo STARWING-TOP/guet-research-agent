@@ -1,0 +1,761 @@
+{
+  "coarse20": {
+    "n": 20,
+    "recall@k": 0.95,
+    "mrr@k": 0.6821078431372549
+  },
+  "coarse5": {
+    "n": 20,
+    "recall@k": 0.9,
+    "mrr@k": 0.6791666666666667
+  },
+  "rerank5": {
+    "n": 20,
+    "recall@k": 0.9,
+    "mrr@k": 0.735
+  },
+  "rows": [
+    {
+      "id": "q01",
+      "question": "how to create a collection",
+      "lang": "en",
+      "gold_sources": [
+        "mintlify/docs/collections/manage-collections.mdx"
+      ],
+      "coarse_sources": [
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/cloud/schema/schema-basics.mdx",
+        "mintlify/reference/js/client.mdx",
+        "mintlify/docs/embeddings/multimodal.mdx",
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/docs/overview/getting-started.mdx",
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/integrations/embedding-models/ollama.mdx",
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/docs/overview/getting-started.mdx",
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/reference/typescript/collection.mdx",
+        "mintlify/docs/overview/getting-started.mdx",
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/docs/collections/manage-collections.mdx"
+      ],
+      "rerank_sources": [
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/reference/js/client.mdx",
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/docs/overview/getting-started.mdx",
+        "mintlify/cloud/schema/schema-basics.mdx"
+      ]
+    },
+    {
+      "id": "q02",
+      "question": "how to delete a collection",
+      "lang": "en",
+      "gold_sources": [
+        "mintlify/docs/collections/manage-collections.mdx"
+      ],
+      "coarse_sources": [
+        "mintlify/reference/python/client.mdx",
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/guides/performance/distributed.mdx",
+        "mintlify/docs/collections/delete-data.mdx",
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/reference/js/client.mdx",
+        "mintlify/guides/performance/distributed.mdx",
+        "mintlify/reference/js/collection.mdx",
+        "mintlify/docs/collections/delete-data.mdx",
+        "mintlify/reference/typescript/client.mdx",
+        "mintlify/reference/js/client.mdx",
+        "mintlify/reference/typescript/collection.mdx",
+        "mintlify/cloud/schema/schema-basics.mdx",
+        "mintlify/docs/cli/db.mdx",
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/docs/overview/migration.mdx",
+        "mintlify/reference/js/client.mdx",
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/reference/python/collection.mdx",
+        "mintlify/docs/collections/manage-collections.mdx"
+      ],
+      "rerank_sources": [
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/reference/python/client.mdx",
+        "mintlify/guides/performance/distributed.mdx",
+        "mintlify/reference/typescript/client.mdx",
+        "mintlify/reference/js/client.mdx"
+      ]
+    },
+    {
+      "id": "q03",
+      "question": "how to add data to a collection",
+      "lang": "en",
+      "gold_sources": [
+        "mintlify/docs/collections/add-data.mdx"
+      ],
+      "coarse_sources": [
+        "mintlify/docs/collections/add-data.mdx",
+        "mintlify/docs/embeddings/multimodal.mdx",
+        "mintlify/reference/js/collection.mdx",
+        "mintlify/reference/typescript/collection.mdx",
+        "mintlify/docs/collections/update-data.mdx",
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/cloud/schema/overview.mdx",
+        "mintlify/cloud/schema/sparse-vector-search.mdx",
+        "mintlify/docs/embeddings/multimodal.mdx",
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/docs/overview/getting-started.mdx",
+        "mintlify/docs/overview/getting-started.mdx",
+        "mintlify/docs/collections/add-data.mdx",
+        "mintlify/reference/python/client.mdx",
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/docs/embeddings/embedding-functions.mdx",
+        "mintlify/docs/embeddings/multimodal.mdx",
+        "mintlify/reference/python/client.mdx"
+      ],
+      "rerank_sources": [
+        "mintlify/docs/collections/add-data.mdx",
+        "mintlify/docs/embeddings/multimodal.mdx",
+        "mintlify/reference/js/collection.mdx",
+        "mintlify/cloud/schema/overview.mdx",
+        "mintlify/docs/embeddings/multimodal.mdx"
+      ]
+    },
+    {
+      "id": "q04",
+      "question": "how to update existing data in a collection",
+      "lang": "en",
+      "gold_sources": [
+        "mintlify/docs/collections/update-data.mdx"
+      ],
+      "coarse_sources": [
+        "mintlify/docs/collections/update-data.mdx",
+        "mintlify/docs/collections/update-data.mdx",
+        "mintlify/docs/embeddings/multimodal.mdx",
+        "mintlify/docs/embeddings/multimodal.mdx",
+        "mintlify/docs/collections/add-data.mdx",
+        "mintlify/reference/python/collection.mdx",
+        "mintlify/reference/typescript/collection.mdx",
+        "mintlify/reference/js/collection.mdx",
+        "mintlify/reference/js/collection.mdx",
+        "mintlify/reference/typescript/collection.mdx",
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/integrations/frameworks/google-adk.mdx",
+        "mintlify/docs/collections/update-data.mdx",
+        "mintlify/cloud/features/collection-forking.mdx",
+        "mintlify/docs/collections/add-data.mdx",
+        "mintlify/integrations/frameworks/anthropic-mcp.mdx",
+        "mintlify/reference/python/collection.mdx",
+        "mintlify/reference/python/client.mdx",
+        "mintlify/docs/overview/migration.mdx",
+        "mintlify/integrations/frameworks/google-adk.mdx"
+      ],
+      "rerank_sources": [
+        "mintlify/reference/python/collection.mdx",
+        "mintlify/reference/typescript/collection.mdx",
+        "mintlify/docs/embeddings/multimodal.mdx",
+        "mintlify/docs/embeddings/multimodal.mdx",
+        "mintlify/docs/collections/update-data.mdx"
+      ]
+    },
+    {
+      "id": "q05",
+      "question": "how to delete data from a collection",
+      "lang": "en",
+      "gold_sources": [
+        "mintlify/docs/collections/delete-data.mdx"
+      ],
+      "coarse_sources": [
+        "mintlify/reference/python/client.mdx",
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/guides/performance/distributed.mdx",
+        "mintlify/docs/collections/delete-data.mdx",
+        "mintlify/reference/js/collection.mdx",
+        "mintlify/guides/performance/distributed.mdx",
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/docs/collections/delete-data.mdx",
+        "mintlify/reference/js/client.mdx",
+        "mintlify/reference/js/client.mdx",
+        "mintlify/reference/typescript/client.mdx",
+        "mintlify/docs/cli/db.mdx",
+        "mintlify/reference/python/collection.mdx",
+        "mintlify/reference/typescript/collection.mdx",
+        "mintlify/cloud/schema/schema-basics.mdx",
+        "mintlify/reference/typescript/collection.mdx",
+        "mintlify/docs/overview/migration.mdx",
+        "mintlify/guides/performance/distributed.mdx",
+        "mintlify/reference/js/collection.mdx",
+        "mintlify/docs/collections/manage-collections.mdx"
+      ],
+      "rerank_sources": [
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/docs/collections/delete-data.mdx",
+        "mintlify/reference/js/collection.mdx",
+        "mintlify/reference/typescript/client.mdx",
+        "mintlify/reference/python/client.mdx"
+      ]
+    },
+    {
+      "id": "q06",
+      "question": "how to configure the HNSW index for a collection",
+      "lang": "en",
+      "gold_sources": [
+        "mintlify/docs/collections/configure.mdx"
+      ],
+      "coarse_sources": [
+        "mintlify/docs/collections/configure.mdx",
+        "mintlify/docs/collections/configure.mdx",
+        "mintlify/docs/cli/hnsw-config-repair.mdx",
+        "mintlify/reference/python/schema.mdx",
+        "mintlify/docs/collections/configure.mdx",
+        "mintlify/cloud/schema/index-reference.mdx",
+        "mintlify/integrations/frameworks/google-adk.mdx",
+        "mintlify/docs/cli/hnsw-config-repair.mdx",
+        "mintlify/guides/performance/single-node.mdx",
+        "mintlify/cloud/schema/schema-basics.mdx",
+        "mintlify/docs/overview/troubleshooting.mdx",
+        "mintlify/guides/performance/single-node.mdx",
+        "mintlify/docs/collections/configure.mdx",
+        "mintlify/cloud/schema/overview.mdx",
+        "mintlify/cloud/schema/overview.mdx",
+        "mintlify/cloud/schema/overview.mdx",
+        "mintlify/docs/collections/configure.mdx",
+        "mintlify/cloud/schema/schema-basics.mdx",
+        "mintlify/reference/js/collection.mdx",
+        "mintlify/cloud/features/collection-forking.mdx"
+      ],
+      "rerank_sources": [
+        "mintlify/docs/collections/configure.mdx",
+        "mintlify/reference/python/schema.mdx",
+        "mintlify/docs/collections/configure.mdx",
+        "mintlify/integrations/frameworks/google-adk.mdx",
+        "mintlify/docs/cli/hnsw-config-repair.mdx"
+      ]
+    },
+    {
+      "id": "q07",
+      "question": "how to filter query results by metadata",
+      "lang": "en",
+      "gold_sources": [
+        "mintlify/docs/querying-collections/metadata-filtering.mdx"
+      ],
+      "coarse_sources": [
+        "mintlify/docs/querying-collections/query-and-get.mdx",
+        "mintlify/docs/querying-collections/full-text-search.mdx",
+        "mintlify/docs/querying-collections/metadata-filtering.mdx",
+        "mintlify/docs/querying-collections/full-text-search.mdx",
+        "mintlify/cloud/search-api/filtering.mdx",
+        "mintlify/docs/querying-collections/full-text-search.mdx",
+        "mintlify/guides/build/look-at-your-data.mdx",
+        "mintlify/docs/querying-collections/metadata-filtering.mdx",
+        "mintlify/docs/querying-collections/full-text-search.mdx",
+        "mintlify/reference/js/collection.mdx",
+        "mintlify/reference/js/collection.mdx",
+        "mintlify/cloud/search-api/filtering.mdx",
+        "mintlify/reference/python/collection.mdx",
+        "mintlify/docs/querying-collections/metadata-filtering.mdx",
+        "mintlify/docs/querying-collections/query-and-get.mdx",
+        "mintlify/docs/querying-collections/metadata-filtering.mdx",
+        "mintlify/cloud/search-api/search-basics.mdx",
+        "mintlify/docs/querying-collections/query-and-get.mdx",
+        "mintlify/docs/querying-collections/query-and-get.mdx",
+        "mintlify/reference/python/collection.mdx"
+      ],
+      "rerank_sources": [
+        "mintlify/docs/querying-collections/metadata-filtering.mdx",
+        "mintlify/reference/js/collection.mdx",
+        "mintlify/docs/querying-collections/full-text-search.mdx",
+        "mintlify/docs/querying-collections/full-text-search.mdx",
+        "mintlify/cloud/search-api/filtering.mdx"
+      ]
+    },
+    {
+      "id": "q08",
+      "question": "how to do full text search in Chroma",
+      "lang": "en",
+      "gold_sources": [
+        "mintlify/docs/querying-collections/full-text-search.mdx"
+      ],
+      "coarse_sources": [
+        "mintlify/guides/build/look-at-your-data.mdx",
+        "mintlify/cloud/search-api/overview.mdx",
+        "mintlify/docs/querying-collections/query-and-get.mdx",
+        "mintlify/docs/overview/introduction.mdx",
+        "mintlify/guides/build/agentic-search.mdx",
+        "mintlify/docs/querying-collections/query-and-get.mdx",
+        "mintlify/cloud/search-api/pagination-selection.mdx",
+        "mintlify/integrations/frameworks/voltagent.mdx",
+        "mintlify/integrations/frameworks/google-adk.mdx",
+        "mintlify/docs/querying-collections/query-and-get.mdx",
+        "mintlify/integrations/frameworks/deepeval.mdx",
+        "mintlify/cloud/search-api/overview.mdx",
+        "mintlify/docs/querying-collections/query-and-get.mdx",
+        "mintlify/docs/overview/getting-started.mdx",
+        "mintlify/docs/querying-collections/query-and-get.mdx",
+        "mintlify/integrations/frameworks/voltagent.mdx",
+        "mintlify/cloud/package-search/mcp.mdx",
+        "mintlify/cloud/search-api/overview.mdx",
+        "mintlify/cloud/search-api/batch-operations.mdx",
+        "mintlify/guides/build/look-at-your-data.mdx"
+      ],
+      "rerank_sources": [
+        "mintlify/guides/build/look-at-your-data.mdx",
+        "mintlify/docs/overview/introduction.mdx",
+        "mintlify/docs/querying-collections/query-and-get.mdx",
+        "mintlify/cloud/search-api/pagination-selection.mdx",
+        "mintlify/docs/overview/getting-started.mdx"
+      ]
+    },
+    {
+      "id": "q09",
+      "question": "what is the difference between query and get",
+      "lang": "en",
+      "gold_sources": [
+        "mintlify/docs/querying-collections/query-and-get.mdx"
+      ],
+      "coarse_sources": [
+        "mintlify/cloud/search-api/overview.mdx",
+        "mintlify/docs/querying-collections/metadata-filtering.mdx",
+        "mintlify/docs/querying-collections/query-and-get.mdx",
+        "mintlify/docs/querying-collections/query-and-get.mdx",
+        "mintlify/reference/js/collection.mdx",
+        "mintlify/docs/querying-collections/full-text-search.mdx",
+        "mintlify/docs/querying-collections/query-and-get.mdx",
+        "mintlify/cloud/search-api/overview.mdx",
+        "mintlify/docs/querying-collections/full-text-search.mdx",
+        "mintlify/docs/querying-collections/full-text-search.mdx",
+        "mintlify/cloud/search-api/migration.mdx",
+        "mintlify/docs/querying-collections/query-and-get.mdx",
+        "mintlify/reference/python/collection.mdx",
+        "mintlify/cloud/search-api/overview.mdx",
+        "mintlify/reference/python/collection.mdx",
+        "mintlify/reference/python/collection.mdx",
+        "mintlify/docs/overview/troubleshooting.mdx",
+        "mintlify/reference/typescript/collection.mdx",
+        "mintlify/cloud/search-api/search-basics.mdx",
+        "mintlify/cloud/search-api/batch-operations.mdx"
+      ],
+      "rerank_sources": [
+        "mintlify/docs/querying-collections/query-and-get.mdx",
+        "mintlify/docs/querying-collections/metadata-filtering.mdx",
+        "mintlify/cloud/search-api/overview.mdx",
+        "mintlify/docs/querying-collections/query-and-get.mdx",
+        "mintlify/docs/querying-collections/query-and-get.mdx"
+      ]
+    },
+    {
+      "id": "q10",
+      "question": "what is collection forking",
+      "lang": "en",
+      "gold_sources": [
+        "mintlify/cloud/features/collection-forking.mdx"
+      ],
+      "coarse_sources": [
+        "mintlify/cloud/features/collection-forking.mdx",
+        "mintlify/cloud/features/collection-forking.mdx",
+        "mintlify/cloud/features/collection-forking.mdx",
+        "mintlify/cloud/pricing.mdx",
+        "mintlify/cloud/features/collection-forking.mdx",
+        "mintlify/cloud/features/collection-forking.mdx",
+        "mintlify/cloud/features/collection-forking.mdx",
+        "mintlify/cloud/quotas-limits.mdx",
+        "mintlify/cloud/features/collection-forking.mdx",
+        "mintlify/guides/build/look-at-your-data.mdx",
+        "mintlify/cloud/features/collection-forking.mdx",
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/guides/build/agentic-memory.mdx",
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/reference/typescript/collection.mdx",
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/integrations/embedding-models/jina-ai.mdx",
+        "mintlify/docs/collections/manage-collections.mdx"
+      ],
+      "rerank_sources": [
+        "mintlify/cloud/features/collection-forking.mdx",
+        "mintlify/cloud/pricing.mdx",
+        "mintlify/cloud/features/collection-forking.mdx",
+        "mintlify/cloud/features/collection-forking.mdx",
+        "mintlify/cloud/features/collection-forking.mdx"
+      ]
+    },
+    {
+      "id": "q11",
+      "question": "how is collection forking billed",
+      "lang": "en",
+      "gold_sources": [
+        "mintlify/cloud/features/collection-forking.mdx"
+      ],
+      "coarse_sources": [
+        "mintlify/cloud/pricing.mdx",
+        "mintlify/cloud/features/collection-forking.mdx",
+        "mintlify/cloud/features/collection-forking.mdx",
+        "mintlify/cloud/features/collection-forking.mdx",
+        "mintlify/cloud/features/collection-forking.mdx",
+        "mintlify/cloud/quotas-limits.mdx",
+        "mintlify/cloud/features/collection-forking.mdx",
+        "mintlify/cloud/features/collection-forking.mdx",
+        "mintlify/cloud/features/collection-forking.mdx",
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/reference/typescript/collection.mdx",
+        "mintlify/cloud/features/collection-forking.mdx",
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/cloud/pricing.mdx",
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/guides/build/agentic-memory.mdx"
+      ],
+      "rerank_sources": [
+        "mintlify/cloud/pricing.mdx",
+        "mintlify/cloud/features/collection-forking.mdx",
+        "mintlify/cloud/features/collection-forking.mdx",
+        "mintlify/cloud/features/collection-forking.mdx",
+        "mintlify/cloud/features/collection-forking.mdx"
+      ]
+    },
+    {
+      "id": "q12",
+      "question": "what is a schema in Chroma Cloud",
+      "lang": "en",
+      "gold_sources": [
+        "mintlify/cloud/schema/schema-basics.mdx",
+        "mintlify/cloud/schema/overview.mdx"
+      ],
+      "coarse_sources": [
+        "mintlify/cloud/schema/overview.mdx",
+        "mintlify/cloud/getting-started.mdx",
+        "mintlify/reference/architecture/overview.mdx",
+        "mintlify/guides/build/look-at-your-data.mdx",
+        "mintlify/docs/overview/migration.mdx",
+        "mintlify/docs/overview/oss.mdx",
+        "mintlify/reference/architecture/distributed.mdx",
+        "mintlify/reference/architecture/distributed.mdx",
+        "mintlify/cloud/sync/github.mdx",
+        "mintlify/cloud/schema/schema-basics.mdx",
+        "mintlify/cloud/getting-started.mdx",
+        "mintlify/docs/overview/getting-started.mdx",
+        "mintlify/cloud/schema/overview.mdx",
+        "mintlify/reference/architecture/overview.mdx",
+        "mintlify/cloud/sync/overview.mdx",
+        "mintlify/cloud/schema/overview.mdx",
+        "mintlify/cloud/getting-started.mdx",
+        "mintlify/integrations/frameworks/google-adk.mdx",
+        "mintlify/reference/architecture/distributed.mdx",
+        "mintlify/reference/python/client.mdx"
+      ],
+      "rerank_sources": [
+        "mintlify/cloud/schema/overview.mdx",
+        "mintlify/cloud/schema/schema-basics.mdx",
+        "mintlify/cloud/schema/overview.mdx",
+        "mintlify/cloud/getting-started.mdx",
+        "mintlify/cloud/schema/overview.mdx"
+      ]
+    },
+    {
+      "id": "q13",
+      "question": "how to set up sparse vector search",
+      "lang": "en",
+      "gold_sources": [
+        "mintlify/cloud/schema/sparse-vector-search.mdx"
+      ],
+      "coarse_sources": [
+        "mintlify/cloud/schema/schema-basics.mdx",
+        "mintlify/cloud/schema/index-reference.mdx",
+        "mintlify/cloud/schema/sparse-vector-search.mdx",
+        "mintlify/cloud/schema/sparse-vector-search.mdx",
+        "mintlify/cloud/search-api/ranking.mdx",
+        "mintlify/cloud/search-api/ranking.mdx",
+        "mintlify/cloud/search-api/ranking.mdx",
+        "mintlify/cloud/schema/sparse-vector-search.mdx",
+        "mintlify/cloud/search-api/ranking.mdx",
+        "mintlify/cloud/schema/index-reference.mdx",
+        "mintlify/reference/python/embedding-functions.mdx",
+        "mintlify/cloud/schema/overview.mdx",
+        "mintlify/cloud/schema/sparse-vector-search.mdx",
+        "mintlify/cloud/schema/schema-basics.mdx",
+        "mintlify/cloud/schema/sparse-vector-search.mdx",
+        "mintlify/cloud/schema/sparse-vector-search.mdx",
+        "mintlify/cloud/schema/overview.mdx",
+        "mintlify/cloud/schema/sparse-vector-search.mdx",
+        "mintlify/cloud/search-api/hybrid-search.mdx",
+        "mintlify/cloud/search-api/hybrid-search.mdx"
+      ],
+      "rerank_sources": [
+        "mintlify/cloud/schema/schema-basics.mdx",
+        "mintlify/cloud/schema/sparse-vector-search.mdx",
+        "mintlify/cloud/search-api/ranking.mdx",
+        "mintlify/cloud/schema/index-reference.mdx",
+        "mintlify/cloud/schema/sparse-vector-search.mdx"
+      ]
+    },
+    {
+      "id": "q14",
+      "question": "how to do hybrid search with RRF",
+      "lang": "en",
+      "gold_sources": [
+        "mintlify/cloud/search-api/hybrid-search.mdx"
+      ],
+      "coarse_sources": [
+        "mintlify/cloud/search-api/hybrid-search.mdx",
+        "mintlify/cloud/schema/sparse-vector-search.mdx",
+        "mintlify/cloud/schema/sparse-vector-search.mdx",
+        "mintlify/cloud/schema/sparse-vector-search.mdx",
+        "mintlify/cloud/schema/sparse-vector-search.mdx",
+        "mintlify/cloud/search-api/ranking.mdx",
+        "mintlify/cloud/search-api/examples.mdx",
+        "mintlify/cloud/search-api/overview.mdx",
+        "mintlify/cloud/search-api/examples.mdx",
+        "mintlify/cloud/search-api/examples.mdx",
+        "mintlify/cloud/search-api/overview.mdx",
+        "mintlify/cloud/search-api/examples.mdx",
+        "mintlify/cloud/search-api/ranking.mdx",
+        "mintlify/cloud/search-api/batch-operations.mdx",
+        "mintlify/cloud/search-api/hybrid-search.mdx",
+        "mintlify/cloud/search-api/hybrid-search.mdx",
+        "mintlify/cloud/search-api/hybrid-search.mdx",
+        "mintlify/cloud/schema/sparse-vector-search.mdx",
+        "mintlify/cloud/search-api/ranking.mdx",
+        "mintlify/cloud/schema/sparse-vector-search.mdx"
+      ],
+      "rerank_sources": [
+        "mintlify/cloud/schema/sparse-vector-search.mdx",
+        "mintlify/cloud/search-api/hybrid-search.mdx",
+        "mintlify/cloud/search-api/examples.mdx",
+        "mintlify/cloud/search-api/batch-operations.mdx",
+        "mintlify/cloud/schema/sparse-vector-search.mdx"
+      ]
+    },
+    {
+      "id": "q15",
+      "question": "how does ranking and scoring work in the search API",
+      "lang": "en",
+      "gold_sources": [
+        "mintlify/cloud/search-api/ranking.mdx"
+      ],
+      "coarse_sources": [
+        "mintlify/cloud/search-api/ranking.mdx",
+        "mintlify/cloud/search-api/hybrid-search.mdx",
+        "mintlify/cloud/search-api/migration.mdx",
+        "mintlify/cloud/search-api/batch-operations.mdx",
+        "mintlify/cloud/search-api/ranking.mdx",
+        "mintlify/cloud/search-api/batch-operations.mdx",
+        "mintlify/cloud/search-api/hybrid-search.mdx",
+        "mintlify/cloud/search-api/group-by.mdx",
+        "mintlify/cloud/search-api/examples.mdx",
+        "mintlify/cloud/search-api/ranking.mdx",
+        "mintlify/reference/search.mdx",
+        "mintlify/cloud/search-api/migration.mdx",
+        "mintlify/cloud/search-api/ranking.mdx",
+        "mintlify/cloud/search-api/ranking.mdx",
+        "mintlify/cloud/search-api/search-basics.mdx",
+        "mintlify/cloud/search-api/hybrid-search.mdx",
+        "mintlify/cloud/search-api/search-basics.mdx",
+        "mintlify/reference/python/search.mdx",
+        "mintlify/cloud/search-api/migration.mdx",
+        "mintlify/cloud/search-api/search-basics.mdx"
+      ],
+      "rerank_sources": [
+        "mintlify/cloud/search-api/ranking.mdx",
+        "mintlify/cloud/search-api/group-by.mdx",
+        "mintlify/cloud/search-api/search-basics.mdx",
+        "mintlify/cloud/search-api/search-basics.mdx",
+        "mintlify/cloud/search-api/ranking.mdx"
+      ]
+    },
+    {
+      "id": "q16",
+      "question": "how to filter with where in the search API",
+      "lang": "en",
+      "gold_sources": [
+        "mintlify/cloud/search-api/filtering.mdx"
+      ],
+      "coarse_sources": [
+        "mintlify/cloud/search-api/search-basics.mdx",
+        "mintlify/reference/where-filter.mdx",
+        "mintlify/docs/querying-collections/metadata-filtering.mdx",
+        "mintlify/docs/querying-collections/full-text-search.mdx",
+        "mintlify/docs/querying-collections/full-text-search.mdx",
+        "mintlify/docs/querying-collections/metadata-filtering.mdx",
+        "mintlify/docs/querying-collections/full-text-search.mdx",
+        "mintlify/docs/querying-collections/metadata-filtering.mdx",
+        "mintlify/reference/python/where-filter.mdx",
+        "mintlify/reference/typescript/where-filter.mdx",
+        "mintlify/docs/querying-collections/full-text-search.mdx",
+        "mintlify/cloud/search-api/migration.mdx",
+        "mintlify/guides/performance/distributed.mdx",
+        "mintlify/cloud/search-api/migration.mdx",
+        "mintlify/reference/search.mdx",
+        "mintlify/cloud/search-api/search-basics.mdx",
+        "mintlify/cloud/search-api/filtering.mdx",
+        "mintlify/cloud/search-api/migration.mdx",
+        "mintlify/reference/where-filter.mdx",
+        "mintlify/cloud/search-api/filtering.mdx"
+      ],
+      "rerank_sources": [
+        "mintlify/cloud/search-api/migration.mdx",
+        "mintlify/cloud/search-api/search-basics.mdx",
+        "mintlify/docs/querying-collections/metadata-filtering.mdx",
+        "mintlify/reference/where-filter.mdx",
+        "mintlify/reference/search.mdx"
+      ]
+    },
+    {
+      "id": "q17",
+      "question": "how to do batch operations on collections",
+      "lang": "en",
+      "gold_sources": [
+        "mintlify/cloud/search-api/batch-operations.mdx"
+      ],
+      "coarse_sources": [
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/guides/build/look-at-your-data.mdx",
+        "mintlify/cloud/search-api/batch-operations.mdx",
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/cloud/search-api/batch-operations.mdx",
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/reference/typescript/collection.mdx",
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/cloud/search-api/batch-operations.mdx",
+        "mintlify/reference/python/collection.mdx",
+        "mintlify/cloud/search-api/batch-operations.mdx",
+        "mintlify/cloud/search-api/examples.mdx",
+        "mintlify/cloud/search-api/pagination-selection.mdx",
+        "mintlify/reference/typescript/client.mdx",
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/docs/embeddings/multimodal.mdx",
+        "mintlify/cloud/features/collection-forking.mdx",
+        "mintlify/guides/performance/distributed.mdx",
+        "mintlify/guides/build/look-at-your-data.mdx",
+        "mintlify/cloud/search-api/batch-operations.mdx"
+      ],
+      "rerank_sources": [
+        "mintlify/cloud/search-api/batch-operations.mdx",
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/guides/build/look-at-your-data.mdx",
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/cloud/search-api/batch-operations.mdx"
+      ]
+    },
+    {
+      "id": "q18",
+      "question": "how to use embedding functions with a collection",
+      "lang": "en",
+      "gold_sources": [
+        "mintlify/docs/embeddings/embedding-functions.mdx",
+        "mintlify/docs/collections/configure.mdx"
+      ],
+      "coarse_sources": [
+        "mintlify/docs/embeddings/embedding-functions.mdx",
+        "mintlify/docs/embeddings/multimodal.mdx",
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/docs/overview/migration.mdx",
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/docs/embeddings/embedding-functions.mdx",
+        "mintlify/docs/embeddings/embedding-functions.mdx",
+        "mintlify/integrations/embedding-models/ollama.mdx",
+        "mintlify/integrations/embedding-models/cohere.mdx",
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/docs/collections/configure.mdx",
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/docs/embeddings/embedding-functions.mdx",
+        "mintlify/reference/python/client.mdx",
+        "mintlify/docs/embeddings/embedding-functions.mdx",
+        "mintlify/docs/embeddings/embedding-functions.mdx",
+        "mintlify/integrations/embedding-models/openai.mdx",
+        "mintlify/integrations/embedding-models/morph.mdx"
+      ],
+      "rerank_sources": [
+        "mintlify/docs/embeddings/embedding-functions.mdx",
+        "mintlify/docs/embeddings/embedding-functions.mdx",
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/integrations/embedding-models/ollama.mdx",
+        "mintlify/docs/overview/migration.mdx"
+      ]
+    },
+    {
+      "id": "q19",
+      "question": "怎么创建一个集合，需要什么名字限制",
+      "lang": "zh",
+      "gold_sources": [
+        "mintlify/docs/collections/manage-collections.mdx"
+      ],
+      "coarse_sources": [
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/reference/js/client.mdx",
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/cloud/search-api/search-basics.mdx",
+        "mintlify/cloud/sync/overview.mdx",
+        "mintlify/guides/performance/distributed.mdx",
+        "mintlify/cloud/features/collection-forking.mdx",
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/cloud/schema/schema-basics.mdx",
+        "mintlify/cloud/features/collection-forking.mdx",
+        "mintlify/reference/python/client.mdx",
+        "mintlify/reference/python/search.mdx",
+        "mintlify/reference/js/client.mdx",
+        "mintlify/cloud/schema/schema-basics.mdx",
+        "mintlify/docs/overview/getting-started.mdx",
+        "mintlify/docs/overview/migration.mdx",
+        "mintlify/guides/performance/distributed.mdx",
+        "mintlify/integrations/embedding-models/ollama.mdx",
+        "mintlify/cloud/search-api/group-by.mdx",
+        "mintlify/docs/querying-collections/query-and-get.mdx"
+      ],
+      "rerank_sources": [
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/docs/collections/manage-collections.mdx",
+        "mintlify/integrations/embedding-models/ollama.mdx",
+        "mintlify/reference/js/client.mdx",
+        "mintlify/docs/collections/manage-collections.mdx"
+      ]
+    },
+    {
+      "id": "q20",
+      "question": "怎么配置 HNSW 索引的参数",
+      "lang": "zh",
+      "gold_sources": [
+        "mintlify/docs/collections/configure.mdx"
+      ],
+      "coarse_sources": [
+        "mintlify/docs/collections/configure.mdx",
+        "mintlify/docs/collections/configure.mdx",
+        "mintlify/reference/python/schema.mdx",
+        "mintlify/docs/collections/configure.mdx",
+        "mintlify/docs/collections/configure.mdx",
+        "mintlify/cloud/schema/index-reference.mdx",
+        "mintlify/docs/overview/troubleshooting.mdx",
+        "mintlify/docs/cli/hnsw-config-repair.mdx",
+        "mintlify/docs/cli/hnsw-config-repair.mdx",
+        "mintlify/reference/js/collection.mdx",
+        "mintlify/cloud/schema/schema-basics.mdx",
+        "mintlify/integrations/frameworks/google-adk.mdx",
+        "mintlify/docs/overview/troubleshooting.mdx",
+        "mintlify/cloud/schema/overview.mdx",
+        "mintlify/reference/typescript/search.mdx",
+        "mintlify/guides/deploy/azure.mdx",
+        "mintlify/guides/deploy/aws.mdx",
+        "mintlify/cloud/schema/overview.mdx",
+        "mintlify/docs/collections/configure.mdx",
+        "mintlify/guides/deploy/aws.mdx"
+      ],
+      "rerank_sources": [
+        "mintlify/reference/python/schema.mdx",
+        "mintlify/docs/collections/configure.mdx",
+        "mintlify/docs/collections/configure.mdx",
+        "mintlify/docs/collections/configure.mdx",
+        "mintlify/docs/overview/troubleshooting.mdx"
+      ]
+    }
+  ]
+}

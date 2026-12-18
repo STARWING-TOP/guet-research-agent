@@ -1,0 +1,20 @@
+{"id": "q01", "question": "how to create a collection", "lang": "en", "gold_sources": ["mintlify/docs/collections/manage-collections.mdx"], "note": "创建集合"}
+{"id": "q02", "question": "how to delete a collection", "lang": "en", "gold_sources": ["mintlify/docs/collections/manage-collections.mdx"], "note": "删除集合"}
+{"id": "q03", "question": "how to add data to a collection", "lang": "en", "gold_sources": ["mintlify/docs/collections/add-data.mdx"], "note": "添加数据"}
+{"id": "q04", "question": "how to update existing data in a collection", "lang": "en", "gold_sources": ["mintlify/docs/collections/update-data.mdx"], "note": "更新数据"}
+{"id": "q05", "question": "how to delete data from a collection", "lang": "en", "gold_sources": ["mintlify/docs/collections/delete-data.mdx"], "note": "删除数据"}
+{"id": "q06", "question": "how to configure the HNSW index for a collection", "lang": "en", "gold_sources": ["mintlify/docs/collections/configure.mdx"], "note": "HNSW 配置"}
+{"id": "q07", "question": "how to filter query results by metadata", "lang": "en", "gold_sources": ["mintlify/docs/querying-collections/metadata-filtering.mdx"], "note": "元数据过滤"}
+{"id": "q08", "question": "how to do full text search in Chroma", "lang": "en", "gold_sources": ["mintlify/docs/querying-collections/full-text-search.mdx"], "note": "全文搜索"}
+{"id": "q09", "question": "what is the difference between query and get", "lang": "en", "gold_sources": ["mintlify/docs/querying-collections/query-and-get.mdx"], "note": "query vs get"}
+{"id": "q10", "question": "what is collection forking", "lang": "en", "gold_sources": ["mintlify/cloud/features/collection-forking.mdx"], "note": "forking"}
+{"id": "q11", "question": "how is collection forking billed", "lang": "en", "gold_sources": ["mintlify/cloud/features/collection-forking.mdx"], "note": "forking 计费"}
+{"id": "q12", "question": "what is a schema in Chroma Cloud", "lang": "en", "gold_sources": ["mintlify/cloud/schema/schema-basics.mdx", "mintlify/cloud/schema/overview.mdx"], "note": "schema"}
+{"id": "q13", "question": "how to set up sparse vector search", "lang": "en", "gold_sources": ["mintlify/cloud/schema/sparse-vector-search.mdx"], "note": "稀疏向量"}
+{"id": "q14", "question": "how to do hybrid search with RRF", "lang": "en", "gold_sources": ["mintlify/cloud/search-api/hybrid-search.mdx"], "note": "混合检索"}
+{"id": "q15", "question": "how does ranking and scoring work in the search API", "lang": "en", "gold_sources": ["mintlify/cloud/search-api/ranking.mdx"], "note": "排序评分"}
+{"id": "q16", "question": "how to filter with where in the search API", "lang": "en", "gold_sources": ["mintlify/cloud/search-api/filtering.mdx"], "note": "where 过滤"}
+{"id": "q17", "question": "how to do batch operations on collections", "lang": "en", "gold_sources": ["mintlify/cloud/search-api/batch-operations.mdx"], "note": "批量操作"}
+{"id": "q18", "question": "how to use embedding functions with a collection", "lang": "en", "gold_sources": ["mintlify/docs/embeddings/embedding-functions.mdx", "mintlify/docs/collections/configure.mdx"], "note": "embedding functions"}
+{"id": "q19", "question": "怎么创建一个集合，需要什么名字限制", "lang": "zh", "gold_sources": ["mintlify/docs/collections/manage-collections.mdx"], "note": "跨语言：创建集合"}
+{"id": "q20", "question": "怎么配置 HNSW 索引的参数", "lang": "zh", "gold_sources": ["mintlify/docs/collections/configure.mdx"], "note": "跨语言：HNSW 配置"}

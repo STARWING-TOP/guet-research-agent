@@ -115,7 +115,47 @@ uv run --extra rag python scripts/rerank.py
 
 ---
 
-## Day 16–18 · 待补（每天开始前在这里加「学」）
+## Day 16 · 20 条评测集 + 召回率@5（12/18 五）
+
+**读**（15 分钟）：`F:\Projects\python-playground\notes\day16-eval.md`
+（指标定义 / 评测集怎么造 / 怎么看数字）
+
+**学**
+- **recall@5** = 20 题里，top-5 至少有一条来自 gold 文件的题数 ÷ 20
+- **MRR@5** = 第一个命中排第几的倒数（第 1 名 1.0，第 2 名 0.5），取平均
+- **粗召回 top-20 的 recall 是上限** — rerank 只能在这 20 条里挑，粗召回没捞到的它救不了
+- 评测集 20 条：18 条英文 + 2 条中文（跨语言，测 bge-m3 的多语言能力）
+- gold 只能标「**最直接回答**那篇」；多篇都算对时用 list
+
+**写**：`scripts/eval_retrieval.py`（2 个 TODO）
+1. `hit_at_k(sources, gold_sources, k)` — 1 行（`any(... for s in sources[:k])`）
+2. `reciprocal_rank(sources, gold_sources, k)` — 约 5 行（`enumerate(..., start=1)` → 1/rank）
+
+**验收**
+```powershell
+uv run --extra rag pytest -q                    # 283 → 295 passed
+uv run --extra rag python scripts/eval_retrieval.py   # 出数字
+```
+
+**参考解跑出来的数字（12/18）**
+
+| 口径 | recall@k | MRR@k |
+|---|---|---|
+| 粗召回 top-20（上限） | **95.0%** | — |
+| 粗召回 top-5 | 90.0% | 0.679 |
+| 精排 top-5 | 90.0% | **0.735** |
+
+- 2 条 miss：q08（full text search）和 q16（cloud search API filtering）
+- rerank 把 MRR 从 0.679 提到 0.735（排序更靠前），recall 没变（没捞到的本来就没进候选）
+- 数字写进 `eval/results.json`
+
+**坑**：20 题样本小（1 题 = 5%）；gold 标错会直接压数字；两条 miss 可能是"语料里有两篇都答得对"。
+
+**commit**：`day16: 20 条评测集 + 召回率@5（M3 数字）`
+
+---
+
+## Day 17–18 · 待补（每天开始前在这里加「学」）
 
 | 日期 | 主线 | 验收 |
 |---|---|---|
