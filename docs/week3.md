@@ -155,7 +155,38 @@ uv run --extra rag python scripts/eval_retrieval.py   # 出数字
 
 ---
 
-## Day 17–18 · 待补（每天开始前在这里加「学」）
+## Day 17 · retrieve 接进 agent（12/19 六）
+
+**读**（10 分钟）：`src\agent\tools\retrieve.py` 顶部 docstring 三条重点
+
+**学**
+- 检索 = 一个普通工具：`@tool(RetrieveArgs)` → 和 `now` / `calculator` 一样注册
+- **结果要编号**：返回 `{"hits":[{"id":1,"source":...,"text":...}]}`，模型才能用 `[1][2]` 引用
+- **docstring 就是 prompt**：写清"什么时候必须调用"
+- **延迟加载**：`agent/rag.py` 在第一次调用时才 import 模型（否则 agent 启动要等 20 秒）
+- **导入即注册**：在 `tools/__init__.py` 里加上 `retrieve` → `all_schemas()` 自动带上它
+
+**写**：`src/agent/tools/retrieve.py`（2 个 TODO）
+1. `format_hits(hits)` —— 每条加 `id`（从 1 开始），只留 `id/source/text`
+2. `retrieve(query, k)` —— `hits = search(query, k)` → `json.dumps({"hits": format_hits(hits)})`
+
+**还要登记**：`src/agent/tools/__init__.py` 里把
+`from agent.tools import builtin` 改成 `from agent.tools import builtin, retrieve`
+
+**验收**
+```powershell
+uv run --extra rag pytest -q                    # 299 → 308 passed
+uv run --extra rag python -m agent.cli "怎么创建一个集合"
+```
+
+**坑**：`format_hits` 要丢掉 `score`/`rerank_score`（内部字段，别给模型）；
+`id` 从 1 开始（模型写 `[1]` 才对得上）；登记后记得 `all_schemas()` 里能看到 `retrieve`。
+
+**commit**：`day17: retrieve 工具接进 agent`
+
+---
+
+## Day 18 · 待补（每天开始前在这里加「学」）
 
 | 日期 | 主线 | 验收 |
 |---|---|---|
