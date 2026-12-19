@@ -186,7 +186,32 @@ uv run --extra rag python -m agent.cli "怎么创建一个集合"
 
 ---
 
-## Day 18 · 待补（每天开始前在这里加「学」）
+## Day 18 · W5 改造①：自检 + 重检索（12/20 日；12/19 晚提前开工）
+
+**读**（10 分钟）：`F:\Projects\python-playground\notes\day18-selfcheck.md`
+
+**学**
+- 检索一次不一定够 → 让**模型自己判断**"够不够回答"；不够就**改写 query** 再查（最多 2 次）
+- 两道保险：**prompt 写规则**（模型自检）+ **代码设硬上限** `settings.max_retrieves = 2`（兜底）
+- `run_agent` 现在返回 `retrieves` —— 本次问题查了几次（CLI 会显示）
+- 这是"agent 与 RAG 的分界"：查几次由模型决定，代码只做上限保护
+
+**写**：`src/agent/agent.py` 的 `retrieve_guard`（约 8 行）
+- `retrieve_calls <= settings.max_retrieves` → 返回 `None`（放行）
+- 超了 → 返回一个 JSON 错误串（模型收到就知道不能再查了）
+
+**验收**
+```powershell
+uv run --extra rag pytest -q                          # 322 → 327 passed
+uv run --extra rag python -m agent.cli "…" --verbose  # 看 retrieves=?
+```
+
+**坑**：骨架状态下 ruff 会报 `json` 未使用（填完自动消失）；
+"超过上限"不是抛异常，而是**作为 tool 结果**回给模型（和 `Tool.run` 的错误处理一致）。
+
+**commit**：`day18: 自检 + 重检索（W5 改造①）`
+
+---
 
 | 日期 | 主线 | 验收 |
 |---|---|---|

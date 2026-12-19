@@ -21,6 +21,7 @@ class Settings(BaseSettings):
 
     # --- Agent ---
     max_steps: int = 8          # ReAct 循环最多几轮，防止无限调用
+    max_retrieves: int = 2      # 同一问题最多检索几次（自检→重检索的上限）
     tool_timeout: float = 15.0  # 单次工具执行超时（秒）
 
     # --- RAG ---

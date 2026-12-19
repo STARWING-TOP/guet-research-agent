@@ -29,7 +29,10 @@ def _ask(question: str, verbose: bool) -> None:
         console.print(f"[bold red]✗ {e}[/bold red]")
         raise SystemExit(1) from e
     console.print(Panel(Markdown(result["answer"]), title="回答", border_style="cyan"))
-    console.print(f"[dim]steps={result['steps']} | {result['usage']}[/dim]")
+    retrieves = result.get("retrieves", 0)
+    console.print(
+        f"[dim]steps={result['steps']} | retrieves={retrieves} | {result['usage']}[/dim]"
+    )
 
 
 def main() -> None:
