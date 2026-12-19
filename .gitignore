@@ -19,6 +19,7 @@ data/raw/*
 data/index/*
 !data/index/.gitkeep
 data/models/
+data/usage.jsonl
 
 models/
 *.bin

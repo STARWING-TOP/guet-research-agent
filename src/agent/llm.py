@@ -6,9 +6,13 @@
 
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass
+from datetime import datetime
 from functools import lru_cache
+from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
 from loguru import logger
 from openai import OpenAI
@@ -19,6 +23,37 @@ from agent.config import settings
 # DeepSeek 官网价目（元 / 百万 token）。价格会变，以官网实时价目为准。
 PRICE_INPUT_PER_M = 2.0
 PRICE_OUTPUT_PER_M = 8.0
+
+TZ = ZoneInfo("Asia/Shanghai")
+ROOT = Path(__file__).resolve().parents[2]
+USAGE_LOG = ROOT / "data" / "usage.jsonl"   # 每次 API 调用追加一行，gitignore
+
+
+def cost_cny(prompt_tokens: int, completion_tokens: int) -> float:
+    """按价目估算一次调用的花费（元）。"""
+    return (
+        prompt_tokens / 1_000_000 * PRICE_INPUT_PER_M
+        + completion_tokens / 1_000_000 * PRICE_OUTPUT_PER_M
+    )
+
+
+def append_usage(prompt_tokens: int, completion_tokens: int) -> None:
+    """往 data/usage.jsonl 追加一行（一次 API 调用一条）。
+
+    记账失败不能让 agent 崩：出问题只打日志。
+    """
+    record = {
+        "ts": datetime.now(TZ).isoformat(timespec="seconds"),
+        "in": prompt_tokens,
+        "out": completion_tokens,
+        "cost": round(cost_cny(prompt_tokens, completion_tokens), 6),
+    }
+    try:
+        USAGE_LOG.parent.mkdir(parents=True, exist_ok=True)
+        with USAGE_LOG.open("a", encoding="utf-8") as f:
+            f.write(json.dumps(record, ensure_ascii=False) + "\n")
+    except OSError as e:  # noqa: BLE001
+        logger.warning(f"usage 记账失败: {e}")
 
 
 @dataclass
@@ -36,10 +71,7 @@ class Usage:
 
     @property
     def cost_cny(self) -> float:
-        return (
-            self.prompt_tokens / 1_000_000 * PRICE_INPUT_PER_M
-            + self.completion_tokens / 1_000_000 * PRICE_OUTPUT_PER_M
-        )
+        return cost_cny(self.prompt_tokens, self.completion_tokens)
 
     def __str__(self) -> str:
         return (
@@ -86,6 +118,7 @@ class LLM:
         resp = self._client.chat.completions.create(**kwargs)
         if resp.usage is not None:
             self.usage.add(resp.usage.prompt_tokens, resp.usage.completion_tokens)
+            append_usage(resp.usage.prompt_tokens, resp.usage.completion_tokens)
             logger.debug(f"llm ok | {self.usage}")
         return resp
 
