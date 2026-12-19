@@ -67,7 +67,10 @@ def format_hits(hits: list[dict[str, Any]]) -> list[dict[str, Any]]:
         {"id": i, "source": ..., "text": ...}  →  只挑这三个字段（不把内部字段漏给模型）
     """
     # TODO(你·A1): 3 行
-    raise NotImplementedError("A1: 还没写 format_hits")
+    return [
+    {"id":i,"source":h["source"],"text":h["text"]}
+    for i,h in enumerate(hits,start=1)
+    ]
 
 
 # ======================================================================
@@ -81,9 +84,9 @@ def retrieve(query: str, k: int = DEFAULT_K) -> str:
     不要凭记忆回答。返回的每条片段带编号 id，回答时请用 [1][2] 引用这些编号。
     """
     # TODO(你·B1): 2 行
-    #   1) hits = search(query, k)
-    #   2) return json.dumps({"hits": format_hits(hits)}, ensure_ascii=False)
-    raise NotImplementedError("B1: 还没写 retrieve 的函数体")
+    hits=search(query,k)
+    return json.dumps({"hits":format_hits(hits)},ensure_ascii=False)
+   
 
 
 # ======================================================================
